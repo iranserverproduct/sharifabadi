@@ -34,7 +34,7 @@ flowchart TD
       S_Quarter(["شروع فصل"])
       T_Strategy["استراتژی محصول و مأموریت بتل"]
       T_OKR["تعیین OKR فصل"]
-      S_Insight(["بینش Discovery، مشتری، MPS و رقبا"])
+      S_Insight(["بینش Discovery، مشتری، NPS و رقبا"])
       S_DevNeed(["نیاز توسعه"])
       T_ProDev["ثبت Product Request در Pro-Dev + پیوست BRD"]
       S_TaskNeed(["کار کوچک / پشتیبانی"])
@@ -155,7 +155,7 @@ flowchart TD
   T_Measure --> E_Done
   click T_Strategy href "https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing" _blank
   click T_OKR href "https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&assigneeIds=%5B0%5D&groupIds=%5B22%5D&gradeTypes=%5B0%5D&OKRTypeIds=%5B0%5D&dueDates=null&startDates=null&lastGradeUpdateDates=null&lastComment=%5B0%2Cnull%5D&labelIds=%5B0%5D&stakeholderIds=%5B0%5D&sortOrder=%5B%5D&sortChildren=false&cff=%5B%5D&expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D" _blank
-  click S_Insight href "https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing" _blank
+  click S_Insight href "https://doc.greenweb.ir/spaces/pro/pages/223150743/Customer+Insights" _blank
   click T_ProDev href "https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160" _blank
   click T_ProTask href "https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161" _blank
   click T_Review href "https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900" _blank
@@ -187,7 +187,7 @@ flowchart TD
   click T_ReleaseNote href "https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes" _blank
   click T_Demo href "https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355" _blank
   click T_Docs href "https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines" _blank
-  click T_Measure href "https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&assigneeIds=%5B0%5D&groupIds=%5B22%5D&gradeTypes=%5B0%5D&OKRTypeIds=%5B0%5D&dueDates=null&startDates=null&lastGradeUpdateDates=null&lastComment=%5B0%2Cnull%5D&labelIds=%5B0%5D&stakeholderIds=%5B0%5D&sortOrder=%5B%5D&sortChildren=false&cff=%5B%5D&expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D" _blank
+  click T_Measure href "https://doc.greenweb.ir/spaces/pro/pages/278661331/Performance+Reports" _blank
   classDef ev fill:#eef6ff,stroke:#1e5aa8;
   classDef gw fill:#fff7e0,stroke:#b07a00;
   classDef rel fill:#e8f7ee,stroke:#1f7a45;
@@ -207,8 +207,8 @@ flowchart TD
 |---|---|---|---|
 | استراتژی محصول و مأموریت بتل | استراتژی، بتل، OKR و Discovery | — | [سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) · [شیت استراتژی سرور](https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing) |
 | تعیین OKR فصل | استراتژی، بتل، OKR و Discovery | — | [بورد OKR](https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&assigneeIds=%5B0%5D&groupIds=%5B22%5D&gradeTypes=%5B0%5D&OKRTypeIds=%5B0%5D&dueDates=null&startDates=null&lastGradeUpdateDates=null&lastComment=%5B0%2Cnull%5D&labelIds=%5B0%5D&stakeholderIds=%5B0%5D&sortOrder=%5B%5D&sortChildren=false&cff=%5B%5D&expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D) |
-| بینش Discovery، مشتری، MPS و رقبا | استراتژی، بتل، OKR و Discovery | — | [سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) |
-| ثبت Product Request در Pro-Dev + پیوست BRD | ذی‌نفع / درخواست‌دهنده | — | [بورد Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160) · [تحلیل فرایند BRD](https://doc.greenweb.ir/pages/viewpage.action?pageId=278661365) |
+| بینش Discovery، مشتری، NPS و رقبا | استراتژی، بتل، OKR و Discovery | — | [Customer Insights و NPS](https://doc.greenweb.ir/spaces/pro/pages/223150743/Customer+Insights) · [سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) |
+| ثبت Product Request در Pro-Dev + پیوست BRD | ذی‌نفع / درخواست‌دهنده | — | [بورد Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160) · [BRDهای ۱۴۰۵](https://doc.greenweb.ir/spaces/pro/pages/343146536/BRD-1405) · [دستورالعمل BRD و PRD](https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD) · [تحلیل فرایند BRD](https://doc.greenweb.ir/pages/viewpage.action?pageId=278661365) |
 | ثبت تسک در Pro-Task | ذی‌نفع / درخواست‌دهنده | — | [بورد Pro-Task](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161) |
 
 ### ۲. بررسی و Triage در Pro-Dev — Discovery (محصول)
@@ -216,7 +216,7 @@ flowchart TD
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
 | در انتظار بررسی: کنترل محصول، Assignee و Component — SLA ۲ روز | مدیر محصول | حداکثر ۲ روز | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) |
-| شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز | مدیر محصول | حداکثر ۱۰ روز | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) |
+| شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز | مدیر محصول | حداکثر ۱۰ روز | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) · [BRDهای ۱۴۰۵](https://doc.greenweb.ir/spaces/pro/pages/343146536/BRD-1405) · [دستورالعمل BRD و PRD](https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD) |
 | Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری | مدیر محصول | پاسخ اولیه حداکثر ۷ روز کاری | [سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) · [شیت استراتژی سرور](https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing) |
 | تصمیم Triage | مدیر محصول | — | — |
 | تقسیم درخواست | مدیر محصول | — | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) |
@@ -228,12 +228,12 @@ flowchart TD
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
 | Product Backlog رودمپ: ثبت اپیک و اولویت | مدیر محصول | — | [رودمپ Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393) · [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) |
-| Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD | مدیر محصول | حداقل ۴ روز (۴ تا ۶ روز بسته به حجم) | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) · [سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) |
+| Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD | مدیر محصول | حداقل ۴ روز (۴ تا ۶ روز بسته به حجم) | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) · [دستورالعمل BRD و PRD](https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD) · [سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) |
 | ارزش توسعه دارد؟ | مدیر محصول | — | — |
 | Needs More Data / Discarded | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) |
 | Concept & Ideation: راهکار و وایرفریم | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) |
-| UX & Specification: Figma و تکمیل PRD — حداقل ۴ روز | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) · [ساختار همکاری و Dual Track](https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84) |
-| تأیید PRD توسط ذی‌نفع — SLA ۲ روز | ذی‌نفع / درخواست‌دهنده | حداکثر ۲ روز | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) |
+| UX & Specification: Figma و تکمیل PRD — حداقل ۴ روز | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) · [دستورالعمل BRD و PRD](https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD) · [ساختار همکاری و Dual Track](https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84) |
+| تأیید PRD توسط ذی‌نفع — SLA ۲ روز | ذی‌نفع / درخواست‌دهنده | حداکثر ۲ روز | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) · [دستورالعمل BRD و PRD](https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD) |
 | CPO Review & Approval | CPO | — | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) |
 | تأیید CPO؟ | CPO | — | — |
 | Ready for Development: INVEST، وابستگی، متریک | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) |
@@ -266,7 +266,7 @@ flowchart TD
 
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
-| انتشار Release Note در Confluence | مدیر محصول | — | [Release Notes](https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes) |
+| انتشار Release Note در Confluence | مدیر محصول | — | [Release Notes](https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes) · [دستورالعمل ثبت ریلیز نوت](https://doc.greenweb.ir/spaces/pro/pages/269942895/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%AB%D8%A8%D8%AA+%D8%B1%DB%8C%D9%84%DB%8C%D8%B2+%D9%86%D9%88%D8%AA) |
 | دمو برای ذی‌نفعان در Sprint Review | مدیر محصول | — | [بورد اسکرام Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355) |
 | مستندسازی، اطلاع‌رسانی و آموزش | مدیر محصول | — | [Processes & Guidelines](https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines) · [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) |
 
@@ -274,4 +274,4 @@ flowchart TD
 
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
-| سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست | مدیر محصول | — | [بورد OKR](https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&assigneeIds=%5B0%5D&groupIds=%5B22%5D&gradeTypes=%5B0%5D&OKRTypeIds=%5B0%5D&dueDates=null&startDates=null&lastGradeUpdateDates=null&lastComment=%5B0%2Cnull%5D&labelIds=%5B0%5D&stakeholderIds=%5B0%5D&sortOrder=%5B%5D&sortChildren=false&cff=%5B%5D&expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D) · [بورد Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160) |
+| سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست | مدیر محصول | — | [Performance Reports](https://doc.greenweb.ir/spaces/pro/pages/278661331/Performance+Reports) · [بورد OKR](https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&assigneeIds=%5B0%5D&groupIds=%5B22%5D&gradeTypes=%5B0%5D&OKRTypeIds=%5B0%5D&dueDates=null&startDates=null&lastGradeUpdateDates=null&lastComment=%5B0%2Cnull%5D&labelIds=%5B0%5D&stakeholderIds=%5B0%5D&sortOrder=%5B%5D&sortChildren=false&cff=%5B%5D&expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D) · [بورد Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160) |

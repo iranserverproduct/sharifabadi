@@ -94,8 +94,9 @@
       <bpmn:incoming>Flow_02</bpmn:incoming>
       <bpmn:outgoing>Flow_03</bpmn:outgoing>
     </bpmn:serviceTask>
-    <bpmn:startEvent id="S_Insight" name="بینش Discovery، مشتری، MPS و رقبا">
-      <bpmn:documentation>سند Product Discovery: https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing</bpmn:documentation>
+    <bpmn:startEvent id="S_Insight" name="بینش Discovery، مشتری، NPS و رقبا">
+      <bpmn:documentation>Customer Insights و NPS: https://doc.greenweb.ir/spaces/pro/pages/223150743/Customer+Insights
+سند Product Discovery: https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing</bpmn:documentation>
       <bpmn:outgoing>Flow_04</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:startEvent id="S_DevNeed" name="نیاز توسعه">
@@ -104,6 +105,8 @@
     <bpmn:userTask id="T_ProDev" name="ثبت Product Request در Pro-Dev + پیوست BRD">
       <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84
 بورد Pro-Dev: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160
+BRDهای ۱۴۰۵: https://doc.greenweb.ir/spaces/pro/pages/343146536/BRD-1405
+دستورالعمل BRD و PRD: https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD
 تحلیل فرایند BRD: https://doc.greenweb.ir/pages/viewpage.action?pageId=278661365</bpmn:documentation>
       <bpmn:incoming>Flow_05</bpmn:incoming>
       <bpmn:outgoing>Flow_06</bpmn:outgoing>
@@ -127,7 +130,9 @@ SLA: حداکثر ۲ روز
     <bpmn:userTask id="T_Clarify" name="شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز">
       <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84
 SLA: حداکثر ۱۰ روز
-راهنمای Pro-Dev: https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900</bpmn:documentation>
+راهنمای Pro-Dev: https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900
+BRDهای ۱۴۰۵: https://doc.greenweb.ir/spaces/pro/pages/343146536/BRD-1405
+دستورالعمل BRD و PRD: https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD</bpmn:documentation>
       <bpmn:incoming>Flow_10</bpmn:incoming>
       <bpmn:incoming>Flow_14</bpmn:incoming>
       <bpmn:outgoing>Flow_11</bpmn:outgoing>
@@ -187,6 +192,7 @@ SLA: پاسخ اولیه حداکثر ۷ روز کاری
       <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84
 SLA: حداقل ۴ روز (۴ تا ۶ روز بسته به حجم)
 راهنمای رودمپ: https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864
+دستورالعمل BRD و PRD: https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD
 سند Product Discovery: https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing</bpmn:documentation>
       <bpmn:incoming>Flow_21</bpmn:incoming>
       <bpmn:outgoing>Flow_22</bpmn:outgoing>
@@ -216,6 +222,7 @@ SLA: حداقل ۴ روز (۴ تا ۶ روز بسته به حجم)
     <bpmn:userTask id="T_UX" name="UX &amp; Specification: Figma و تکمیل PRD — حداقل ۴ روز">
       <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84
 راهنمای رودمپ: https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864
+دستورالعمل BRD و PRD: https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD
 ساختار همکاری و Dual Track: https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84</bpmn:documentation>
       <bpmn:incoming>Flow_26</bpmn:incoming>
       <bpmn:outgoing>Flow_27</bpmn:outgoing>
@@ -223,7 +230,8 @@ SLA: حداقل ۴ روز (۴ تا ۶ روز بسته به حجم)
     <bpmn:userTask id="T_StakeApprove" name="تأیید PRD توسط ذی‌نفع — SLA ۲ روز">
       <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84
 SLA: حداکثر ۲ روز
-راهنمای Pro-Dev: https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900</bpmn:documentation>
+راهنمای Pro-Dev: https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900
+دستورالعمل BRD و PRD: https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD</bpmn:documentation>
       <bpmn:incoming>Flow_27</bpmn:incoming>
       <bpmn:outgoing>Flow_28</bpmn:outgoing>
     </bpmn:userTask>
@@ -344,7 +352,8 @@ Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/P
     </bpmn:parallelGateway>
     <bpmn:userTask id="T_ReleaseNote" name="انتشار Release Note در Confluence">
       <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84
-Release Notes: https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes</bpmn:documentation>
+Release Notes: https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes
+دستورالعمل ثبت ریلیز نوت: https://doc.greenweb.ir/spaces/pro/pages/269942895/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%AB%D8%A8%D8%AA+%D8%B1%DB%8C%D9%84%DB%8C%D8%B2+%D9%86%D9%88%D8%AA</bpmn:documentation>
       <bpmn:incoming>Flow_48</bpmn:incoming>
       <bpmn:outgoing>Flow_51</bpmn:outgoing>
     </bpmn:userTask>
@@ -369,6 +378,7 @@ Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/P
     </bpmn:parallelGateway>
     <bpmn:userTask id="T_Measure" name="سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست">
       <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84
+Performance Reports: https://doc.greenweb.ir/spaces/pro/pages/278661331/Performance+Reports
 بورد OKR: https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;assigneeIds=%5B0%5D&amp;groupIds=%5B22%5D&amp;gradeTypes=%5B0%5D&amp;OKRTypeIds=%5B0%5D&amp;dueDates=null&amp;startDates=null&amp;lastGradeUpdateDates=null&amp;lastComment=%5B0%2Cnull%5D&amp;labelIds=%5B0%5D&amp;stakeholderIds=%5B0%5D&amp;sortOrder=%5B%5D&amp;sortChildren=false&amp;cff=%5B%5D&amp;expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D
 بورد Pro-Dev: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160</bpmn:documentation>
       <bpmn:incoming>Flow_54</bpmn:incoming>

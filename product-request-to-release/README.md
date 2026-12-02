@@ -5,7 +5,7 @@
 - [متن گفتار ویدیو با زمان‌بندی](transcript.md)
 - [فریم‌های منتخب و زمان هر تصویر](frames.md)
 - [BPMN و فلو این فرایند](process/flow.md) · [فایل BPMN](process/request-to-release.bpmn) · [تصویر BPMN](process/request-to-release.png)
-- [ارائه گوگل اسلاید](https://docs.google.com/presentation/d/1du9imfzqNQUhpkc-CVthMJXWZPEW3EwB60DqgsIqxBM/edit)
+- [ارائه گوگل اسلاید](https://docs.google.com/presentation/d/1SjcRv-Uy_M3l0yBGyO9DexmDW7ZD_yodlZkJyub7xfg/edit)
 
 ## ساختار Dual Track
 
@@ -19,7 +19,7 @@
 
 در گفتار ویدیو برای Pro-Task مثال کاری مطرح می‌شود که فعلاً فرایند خودکار ندارد و باید دستی انجام شود. کارهای Pro-Task، Unplanned هستند: نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری که باید همان لحظه حل شود. این کارها مستقیم وارد بورد تیم Delivery مربوط می‌شوند و تیم Discovery فقط در جریان قرار می‌گیرد. برای Pro-Dev، توضیح ویدیو این است که درخواست توسعه پس از تأیید می‌تواند به بک‌لاگ رودمپ تیم مربوط برسد. نیازهای کشف‌شده از گفت‌وگو با مشتری و دیگر خروجی‌های Discovery هم می‌توانند وارد همان بک‌لاگ شوند.
 
-[Pro-Task](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161&selectedIssue=PRO-11990&quickFilter=1061#) · [Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160&selectedIssue=PRO-11001#) · [تحلیل فرایند BRD](https://doc.greenweb.ir/pages/viewpage.action?pageId=278661365) · [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900)
+[Pro-Task](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161&selectedIssue=PRO-11990&quickFilter=1061#) · [Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160&selectedIssue=PRO-11001#) · [تحلیل فرایند BRD](https://doc.greenweb.ir/pages/viewpage.action?pageId=278661365) · [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) · [BRDهای ۱۴۰۵](https://doc.greenweb.ir/spaces/pro/pages/343146536/BRD-1405) · [دستورالعمل BRD و PRD](https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD) · [Customer Insights و NPS](https://doc.greenweb.ir/spaces/pro/pages/223150743/Customer+Insights)
 
 ## ۲. محصول درخواست را بررسی و اولویت‌بندی می‌کند
 
@@ -70,11 +70,11 @@
 
 راهنمای Pro-Dev مرحله استقرار را تا صحت‌سنجی در محیط عملیاتی، مستندسازی، اطلاع‌رسانی یا آموزش لازم و ثبت داده اولیه ادامه می‌دهد. پس از تست موفق Production، تغییرات نسخه در صفحه [Release Notes در Confluence](https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes) اعلام می‌شود. این اعلام جدا از دمو برای ذی‌نفعان در جلسه Sprint Review است. محصول اثر قابلیت را با معیار BRD یا PRD می‌سنجد و بعد درخواست را به Done می‌برد. پایش فنی می‌تواند نرخ خطا و عملکرد را با Grafana یا Prometheus دنبال کند. داده استفاده و بازخورد تیکت‌ها ورودی اصلاحات بعدی‌اند.
 
-[Processes & Guidelines](https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines) · [سند Product Discovery، بخش‌های توسعه و تست](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing)
+[Processes & Guidelines](https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines) · [سند Product Discovery، بخش‌های توسعه و تست](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) · [دستورالعمل ثبت ریلیز نوت](https://doc.greenweb.ir/spaces/pro/pages/269942895/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%AB%D8%A8%D8%AA+%D8%B1%DB%8C%D9%84%DB%8C%D8%B2+%D9%86%D9%88%D8%AA) · [Performance Reports](https://doc.greenweb.ir/spaces/pro/pages/278661331/Performance+Reports)
 
 ## ۶. OKR اثر کار را دنبال می‌کند
 
-OKR در ابتدای فصل برای جهت‌دهی و اولویت‌گذاری و بعد از ریلیز برای سنجش اثر استفاده می‌شود. نمونه Cloud در ویدیو یک KR خروجی برای پیاده‌سازی فرایند GPU ساعتی و ماهانه و KR نتیجه برای کاهش ۴۰ درصدی تیکت‌های مرتبط دارد. ثبت تحویل قابلیت و سنجش تغییر تیکت دو نقطه داده برای پیگیری هدف هستند.
+OKR در ابتدای فصل برای جهت‌دهی و اولویت‌گذاری و بعد از ریلیز برای سنجش اثر استفاده می‌شود. نمونه Cloud در ویدیو یک KR خروجی برای پیاده‌سازی فرایند GPU ساعتی و ماهانه و KR نتیجه برای کاهش ۴۰ درصدی تیکت‌های مرتبط دارد. ثبت تحویل قابلیت و سنجش تغییر تیکت دو نقطه داده برای پیگیری هدف هستند. نتیجه اندازه‌گیری توسعه‌های هر فصل در [Performance Reports](https://doc.greenweb.ir/spaces/pro/pages/278661331/Performance+Reports) ثبت می‌شود.
 
 [بورد OKR تیم Cloud با فیلترهای ویدیو](https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&assigneeIds=%5B0%5D&groupIds=%5B22%5D&gradeTypes=%5B0%5D&OKRTypeIds=%5B0%5D&dueDates=null&startDates=null&lastGradeUpdateDates=null&lastComment=%5B0%2Cnull%5D&labelIds=%5B0%5D&stakeholderIds=%5B0%5D&sortOrder=%5B%5D&sortChildren=false&cff=%5B%5D&expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D)
 

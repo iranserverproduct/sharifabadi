@@ -21,6 +21,11 @@ L = {
     "processes": "https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines",
     "okr": "https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&assigneeIds=%5B0%5D&groupIds=%5B22%5D&gradeTypes=%5B0%5D&OKRTypeIds=%5B0%5D&dueDates=null&startDates=null&lastGradeUpdateDates=null&lastComment=%5B0%2Cnull%5D&labelIds=%5B0%5D&stakeholderIds=%5B0%5D&sortOrder=%5B%5D&sortChildren=false&cff=%5B%5D&expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D",
     "release_notes": "https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes",
+    "brd_1405": "https://doc.greenweb.ir/spaces/pro/pages/343146536/BRD-1405",
+    "brd_prd_guide": "https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD",
+    "customer_insights": "https://doc.greenweb.ir/spaces/pro/pages/223150743/Customer+Insights",
+    "release_note_guide": "https://doc.greenweb.ir/spaces/pro/pages/269942895/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%AB%D8%A8%D8%AA+%D8%B1%DB%8C%D9%84%DB%8C%D8%B2+%D9%86%D9%88%D8%AA",
+    "perf_reports": "https://doc.greenweb.ir/spaces/pro/pages/278661331/Performance+Reports",
 }
 
 LINK_TITLES = {
@@ -37,6 +42,11 @@ LINK_TITLES = {
     "processes": "Processes & Guidelines",
     "okr": "بورد OKR",
     "release_notes": "Release Notes",
+    "brd_1405": "BRDهای ۱۴۰۵",
+    "brd_prd_guide": "دستورالعمل BRD و PRD",
+    "customer_insights": "Customer Insights و NPS",
+    "release_note_guide": "دستورالعمل ثبت ریلیز نوت",
+    "perf_reports": "Performance Reports",
 }
 
 # SLA — کمترین مقدار ذکرشده در منابع
@@ -68,17 +78,17 @@ N = [
     ("S_Quarter", "start", "شروع فصل", "Lane_Strategy", 0, 0, [], None),
     ("T_Strategy", "task", "استراتژی محصول و مأموریت بتل", "Lane_Strategy", 0, 1, ["discovery", "strategy_sheet"], None),
     ("T_OKR", "task", "تعیین OKR فصل", "Lane_Strategy", 0, 2, ["okr"], None),
-    ("S_Insight", "start", "بینش Discovery، مشتری، MPS و رقبا", "Lane_Strategy", 1, 5, ["discovery"], None),
+    ("S_Insight", "start", "بینش Discovery، مشتری، NPS و رقبا", "Lane_Strategy", 1, 5, ["customer_insights", "discovery"], None),
 
     # --- stakeholder intake
     ("S_DevNeed", "start", "نیاز توسعه", "Lane_Stakeholder", 0, 0, [], None),
-    ("T_ProDev", "user", "ثبت Product Request در Pro-Dev + پیوست BRD", "Lane_Stakeholder", 0, 1, ["pro_dev", "brd"], None),
+    ("T_ProDev", "user", "ثبت Product Request در Pro-Dev + پیوست BRD", "Lane_Stakeholder", 0, 1, ["pro_dev", "brd_1405", "brd_prd_guide", "brd"], None),
     ("S_TaskNeed", "start", "کار کوچک / پشتیبانی", "Lane_Stakeholder", 1, 0, [], None),
     ("T_ProTask", "user", "ثبت تسک در Pro-Task", "Lane_Stakeholder", 1, 1, ["pro_task"], None),
 
     # --- Pro-Dev triage (PM)
     ("T_Review", "user", "در انتظار بررسی: کنترل محصول، Assignee و Component — SLA ۲ روز", "Lane_PM", 0, 2, ["pro_dev_guide"], "review"),
-    ("T_Clarify", "user", "شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز", "Lane_PM", 0, 3, ["pro_dev_guide"], "clarify"),
+    ("T_Clarify", "user", "شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز", "Lane_PM", 0, 3, ["pro_dev_guide", "brd_1405", "brd_prd_guide"], "clarify"),
     ("T_Triage", "user", "Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری", "Lane_PM", 0, 4, ["discovery", "strategy_sheet"], "triage"),
     ("G_Decision", "xor", "تصمیم Triage", "Lane_PM", 0, 5, [], None),
     ("T_Split", "user", "تقسیم درخواست", "Lane_PM", 1, 4, ["pro_dev_guide"], None),
@@ -91,13 +101,13 @@ N = [
 
     # --- roadmap (PM)
     ("T_Backlog", "user", "Product Backlog رودمپ: ثبت اپیک و اولویت", "Lane_PM", 0, 6, ["roadmap", "roadmap_guide"], None),
-    ("T_Problem", "user", "Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD", "Lane_PM", 0, 7, ["roadmap_guide", "discovery"], "prd"),
+    ("T_Problem", "user", "Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD", "Lane_PM", 0, 7, ["roadmap_guide", "brd_prd_guide", "discovery"], "prd"),
     ("G_Value", "xor", "ارزش توسعه دارد؟", "Lane_PM", 0, 8, [], None),
     ("T_Discard", "user", "Needs More Data / Discarded", "Lane_PM", 1, 8, ["roadmap_guide"], None),
     ("E_Discarded", "end", "بایگانی", "Lane_PM", 1, 9, [], None),
     ("T_Concept", "user", "Concept & Ideation: راهکار و وایرفریم", "Lane_PM", 0, 9, ["roadmap_guide"], None),
-    ("T_UX", "user", "UX & Specification: Figma و تکمیل PRD — حداقل ۴ روز", "Lane_PM", 0, 10, ["roadmap_guide", "collab"], None),
-    ("T_StakeApprove", "user", "تأیید PRD توسط ذی‌نفع — SLA ۲ روز", "Lane_Stakeholder", 0, 11, ["pro_dev_guide"], "prd_approve"),
+    ("T_UX", "user", "UX & Specification: Figma و تکمیل PRD — حداقل ۴ روز", "Lane_PM", 0, 10, ["roadmap_guide", "brd_prd_guide", "collab"], None),
+    ("T_StakeApprove", "user", "تأیید PRD توسط ذی‌نفع — SLA ۲ روز", "Lane_Stakeholder", 0, 11, ["pro_dev_guide", "brd_prd_guide"], "prd_approve"),
     ("T_CPO", "user", "CPO Review & Approval", "Lane_CPO", 0, 12, ["roadmap_guide"], None),
     ("G_CPO", "xor", "تأیید CPO؟", "Lane_CPO", 0, 13, [], None),
     ("T_Ready", "user", "Ready for Development: INVEST، وابستگی، متریک", "Lane_PM", 0, 14, ["roadmap_guide"], None),
@@ -120,11 +130,11 @@ N = [
 
     # --- post release
     ("G_Split", "and", "", "Lane_PM", 1, 26, [], None),
-    ("T_ReleaseNote", "user", "انتشار Release Note در Confluence", "Lane_PM", 0, 27, ["release_notes"], None),
+    ("T_ReleaseNote", "user", "انتشار Release Note در Confluence", "Lane_PM", 0, 27, ["release_notes", "release_note_guide"], None),
     ("T_Demo", "user", "دمو برای ذی‌نفعان در Sprint Review", "Lane_PM", 1, 27, ["scrum"], None),
     ("T_Docs", "user", "مستندسازی، اطلاع‌رسانی و آموزش", "Lane_PM", 2, 27, ["processes", "pro_dev_guide"], None),
     ("G_Join", "and", "", "Lane_PM", 1, 28, [], None),
-    ("T_Measure", "user", "سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست", "Lane_PM", 1, 29, ["okr", "pro_dev"], None),
+    ("T_Measure", "user", "سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست", "Lane_PM", 1, 29, ["perf_reports", "okr", "pro_dev"], None),
     ("E_Done", "end", "Done", "Lane_PM", 1, 30, [], None),
 ]
 

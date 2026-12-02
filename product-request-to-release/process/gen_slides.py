@@ -222,7 +222,7 @@ def s_overview():
     b2 = box(s, 20, 236, x_disc - 20 - gap, 20, "#F8E3E6", "ROUND_RECTANGLE")
     text(s, 20, 236, x_disc - 20 - gap, 20, [P("DELIVERY — تیم توسعه", 10, C[5], True, L["collab"])], align="CENTER", anchor="MIDDLE", oid=b2)
     card(s, 370, 266, 330, 95, C[1], "بالا به پایین", ["Company Strategy ← Product Strategy", "بتل‌ها ← OKR فصل ← اپیک‌های رودمپ"], ["discovery", "okr"])
-    card(s, 20, 266, 330, 95, C[3], "پایین به بالا", ["درخواست ذی‌نفع داخلی در Pro-Dev و Pro-Task", "نیاز مشتری، MPS، تحلیل رقبا و Discovery"], ["pro_dev", "pro_task"])
+    card(s, 20, 266, 330, 95, C[3], "پایین به بالا", ["درخواست ذی‌نفع داخلی در Pro-Dev و Pro-Task", "نیاز مشتری، NPS، تحلیل رقبا و Discovery"], ["pro_dev", "pro_task", "customer_insights"])
 
 
 def s_dualtrack():
@@ -249,11 +249,11 @@ def s_dualtrack():
 def s_inputs():
     s = new_slide()
     header(s, 1, "ورودی‌ها: درخواست از کجا می‌آید؟")
-    card(s, 365, 75, 335, 140, C[1], "Pro-Dev: درخواست رسمی توسعه", ["ذی‌نفع داخلی Product Request ثبت می‌کند و BRD پیوست می‌شود", "BRD: مسئله، چرایی الان، کاربر هدف، اثر، محدودیت، معیار موفقیت"], ["pro_dev", "brd"])
+    card(s, 365, 75, 335, 140, C[1], "Pro-Dev: درخواست رسمی توسعه", ["ذی‌نفع داخلی Product Request ثبت می‌کند و BRD پیوست می‌شود", "BRD: مسئله، چرایی الان، کاربر هدف، اثر، محدودیت، معیار موفقیت"], ["pro_dev", "brd_1405", "brd_prd_guide"])
     card(s, 20, 75, 335, 140, C[3], "Pro-Task: کار Unplanned", ["نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری که باید همان لحظه حل شود", "مستقیم به تیم Delivery مربوط؛ Discovery فقط مطلع می‌شود"], ["pro_task"])
-    card(s, 365, 225, 335, 135, C[4], "Discovery، مشتری و رقبا", ["نیاز کشف‌شده از گفت‌وگو با مشتری و MPS", "تحلیل رقبا و فرضیه‌های محصول؛ مستقیم وارد Product Backlog"], ["discovery", "strategy_sheet"])
+    card(s, 365, 225, 335, 135, C[4], "Discovery، مشتری و رقبا", ["نیاز کشف‌شده از گفت‌وگو با مشتری و نتایج NPS", "تحلیل رقبا و فرضیه‌های محصول؛ مستقیم وارد Product Backlog"], ["customer_insights", "discovery", "strategy_sheet"])
     card(s, 20, 225, 335, 135, C[2], "بتل و استراتژی سازمان", ["استراتژی کلان به مأموریت‌ها شکسته می‌شود؛ هر محصول سهمی دارد", "نماینده فروش، مارکتینگ و محصول با یک Battle Owner"], ["discovery", "okr"])
-    footer_links(s, ["pro_dev", "pro_task", "brd", "discovery"])
+    footer_links(s, ["pro_dev", "brd_1405", "brd_prd_guide", "customer_insights", "discovery"])
 
 
 def s_prodev():
@@ -269,7 +269,7 @@ def s_prodev():
         "درخواست پذیرفته‌شده به بک‌لاگ رودمپ تیم مربوط می‌رسد",
         "SLAها کمترین مقدار ذکرشده در منابع‌اند",
     ], 13))
-    footer_links(s, ["pro_dev", "pro_dev_guide", "brd"])
+    footer_links(s, ["pro_dev", "pro_dev_guide", "brd_1405", "brd_prd_guide", "brd"])
 
 
 def s_triage():
@@ -307,7 +307,7 @@ def s_roadmap():
         "Needs More Data / Discarded: توقف یا بایگانی فرصتی که ارزش توسعه ندارد",
         "افق زمانی Now / Next / Later: Now همان کارهای فصل جاری و وابسته به OKR است",
     ], 12))
-    footer_links(s, ["roadmap", "roadmap_guide", "collab"])
+    footer_links(s, ["roadmap", "roadmap_guide", "brd_prd_guide", "collab"])
 
 
 def s_ready():
@@ -358,22 +358,22 @@ def s_dev():
 def s_after():
     s = new_slide()
     header(s, 6, "پس از ریلیز: اعلام، دمو و بستن درخواست", "بعد از تست موفق Production، سه کار به‌صورت موازی انجام می‌شود")
-    card(s, 476, 100, 224, 175, C[6], "Release Note", ["ثبت تغییرات نسخه در صفحه Release Notes در Confluence", "اعلام رسمی جدا از جلسه دمو"], ["release_notes"], size=12)
+    card(s, 476, 100, 224, 175, C[6], "Release Note", ["ثبت تغییرات نسخه در صفحه Release Notes در Confluence", "اعلام رسمی جدا از جلسه دمو؛ طبق دستورالعمل ثبت"], ["release_notes", "release_note_guide"], size=12)
     card(s, 248, 100, 220, 175, C[6], "دمو برای ذی‌نفعان", ["نمایش قابلیت در Sprint Review", "جمع‌آوری بازخورد برای بک‌لاگ بعدی"], ["scrum"], size=12)
     card(s, 20, 100, 220, 175, C[6], "مستندسازی و آموزش", ["صحت‌سنجی در Production", "اطلاع‌رسانی، آموزش لازم و ثبت داده اولیه"], ["pro_dev_guide", "processes"], size=12)
     box(s, 20, 290, 680, 66, BG, "ROUND_RECTANGLE")
-    text(s, 30, 294, 660, 58, [P("سپس: محصول اثر قابلیت را با معیار BRD یا PRD و KR مربوط می‌سنجد و درخواست Pro-Dev را به Done می‌برد. داده استفاده و بازخورد تیکت‌ها ورودی اصلاحات بعدی‌اند.", 12, INK)], anchor="MIDDLE")
-    footer_links(s, ["release_notes", "scrum", "pro_dev", "okr"])
+    text(s, 30, 294, 660, 58, [P("سپس: محصول اثر قابلیت را با معیار BRD یا PRD و KR مربوط می‌سنجد، در Performance Reports فصلی ثبت می‌کند و درخواست Pro-Dev را به Done می‌برد. داده استفاده و بازخورد تیکت‌ها ورودی اصلاحات بعدی‌اند.", 12, INK)], anchor="MIDDLE")
+    footer_links(s, ["release_notes", "release_note_guide", "scrum", "perf_reports", "okr"])
 
 
 def s_okr():
     s = new_slide()
     header(s, 6, "OKR: جهت‌دهی و سنجش اثر", track="discovery")
     card(s, 365, 75, 335, 200, C[1], "اول فصل: جهت‌دهی", ["Company Strategy ← Product Strategy ← بتل", "هر محصول سهم خود را برمی‌دارد و به Objective و KR تبدیل می‌کند", "اپیک‌های Now رودمپ برای رسیدن به همین KRها چیده می‌شوند"], ["okr", "strategy_sheet"], size=12)
-    card(s, 20, 75, 335, 200, C[6], "بعد از ریلیز: سنجش", ["KR خروجی: تحویل قابلیت ثبت می‌شود", "KR نتیجه: تغییر شاخص سنجیده می‌شود", "تحویل کار لزوماً به معنای رسیدن به هدف نیست"], ["okr"], size=12)
+    card(s, 20, 75, 335, 200, C[6], "بعد از ریلیز: سنجش", ["KR خروجی: تحویل قابلیت ثبت می‌شود", "KR نتیجه: تغییر شاخص سنجیده می‌شود", "تحویل کار لزوماً به معنای رسیدن به هدف نیست", "گزارش فصلی در Performance Reports"], ["okr", "perf_reports"], size=12)
     box(s, 20, 290, 680, 66, BG, "ROUND_RECTANGLE")
     text(s, 30, 294, 660, 58, [P("نمونه Cloud در Q3 1405: KR خروجی «پیاده‌سازی فرایند GPU ساعتی و ماهانه» و KR نتیجه «کاهش ۴۰ درصدی تیکت‌های مرتبط»", 12, INK)], anchor="MIDDLE")
-    footer_links(s, ["okr", "strategy_sheet", "discovery"])
+    footer_links(s, ["okr", "perf_reports", "strategy_sheet", "discovery"])
 
 
 def table_slide(num, title, sub, header_row, rows, keys, col_w):
@@ -412,9 +412,9 @@ def s_resources():
     s = new_slide()
     header(s, 0, "همه لینک‌ها و فایل‌ها", color=NAVY)
     groups = [
-        ("ورودی و Triage", ["pro_dev", "pro_task", "pro_dev_guide", "brd"]),
+        ("ورودی و Triage", ["pro_dev", "pro_task", "pro_dev_guide", "brd", "brd_1405", "brd_prd_guide", "customer_insights"]),
         ("استراتژی و رودمپ", ["discovery", "strategy_sheet", "roadmap", "roadmap_guide", "collab"]),
-        ("اجرا، ریلیز و سنجش", ["scrum", "processes", "release_notes", "okr"]),
+        ("اجرا، ریلیز و سنجش", ["scrum", "processes", "release_notes", "release_note_guide", "okr", "perf_reports"]),
     ]
     xs = [476, 248, 20]
     for (title, keys), x in zip(groups, xs):
