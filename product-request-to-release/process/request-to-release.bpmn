@@ -140,8 +140,8 @@ BRDهای ۱۴۰۵: https://doc.greenweb.ir/spaces/pro/pages/343146536/BRD-1405
     <bpmn:userTask id="T_Triage" name="Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری">
       <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84
 SLA: پاسخ اولیه حداکثر ۷ روز کاری
-سند Product Discovery: https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing
-شیت استراتژی سرور: https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing</bpmn:documentation>
+شیت اولویت‌بندی RICE و Kano: https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?gid=1747717596#gid=1747717596
+سند Product Discovery: https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing</bpmn:documentation>
       <bpmn:incoming>Flow_11</bpmn:incoming>
       <bpmn:incoming>Flow_16</bpmn:incoming>
       <bpmn:outgoing>Flow_12</bpmn:outgoing>
@@ -182,7 +182,8 @@ SLA: پاسخ اولیه حداکثر ۷ روز کاری
     <bpmn:userTask id="T_Backlog" name="Product Backlog رودمپ: ثبت اپیک و اولویت">
       <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84
 رودمپ Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393
-راهنمای رودمپ: https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864</bpmn:documentation>
+راهنمای رودمپ: https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864
+شیت اولویت‌بندی RICE و Kano: https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?gid=1747717596#gid=1747717596</bpmn:documentation>
       <bpmn:incoming>Flow_03</bpmn:incoming>
       <bpmn:incoming>Flow_04</bpmn:incoming>
       <bpmn:incoming>Flow_13</bpmn:incoming>
@@ -442,6 +443,8 @@ Performance Reports: https://doc.greenweb.ir/spaces/pro/pages/278661331/Performa
     <bpmn:sequenceFlow id="Flow_53" sourceRef="T_Docs" targetRef="G_Join" />
     <bpmn:sequenceFlow id="Flow_54" sourceRef="G_Join" targetRef="T_Measure" />
     <bpmn:sequenceFlow id="Flow_55" sourceRef="T_Measure" targetRef="E_Done" />
+    <bpmn:textAnnotation id="A_Priority"><bpmn:text>اولویت با RICE و Kano؛ ترتیب نهایی ممکن است با تجربه مدیر محصول یا فشار ذی‌نفع ارشد تغییر کند</bpmn:text></bpmn:textAnnotation>
+    <bpmn:association id="Assoc_A_Priority" sourceRef="T_Backlog" targetRef="A_Priority" />
     <bpmn:textAnnotation id="A_Unplanned"><bpmn:text>Pro-Task: نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری؛ مستقیم به تیم Delivery. Discovery فقط مطلع می‌شود</bpmn:text></bpmn:textAnnotation>
     <bpmn:association id="Assoc_A_Unplanned" sourceRef="T_ProTask" targetRef="A_Unplanned" />
     <bpmn:textAnnotation id="A_Feedback"><bpmn:text>بازخورد دمو، داده استفاده و تیکت‌ها ← ورودی Product Backlog بعدی</bpmn:text></bpmn:textAnnotation>
@@ -561,6 +564,8 @@ Performance Reports: https://doc.greenweb.ir/spaces/pro/pages/278661331/Performa
       <bpmndi:BPMNEdge id="Flow_53_di" bpmnElement="Flow_53"><di:waypoint x="5220" y="955" /><di:waypoint x="5335" y="955" /><di:waypoint x="5335" y="850" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_54_di" bpmnElement="Flow_54"><di:waypoint x="5360" y="825" /><di:waypoint x="5450" y="825" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNEdge id="Flow_55_di" bpmnElement="Flow_55"><di:waypoint x="5580" y="825" /><di:waypoint x="5677" y="825" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_Priority_di" bpmnElement="A_Priority"><dc:Bounds x="1470" y="553" width="230" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_A_Priority_di" bpmnElement="Assoc_A_Priority"><di:waypoint x="1440" y="663" /><di:waypoint x="1470" y="593" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="A_Unplanned_di" bpmnElement="A_Unplanned"><dc:Bounds x="600" y="513" width="230" height="50" /></bpmndi:BPMNShape>
       <bpmndi:BPMNEdge id="Assoc_A_Unplanned_di" bpmnElement="Assoc_A_Unplanned"><di:waypoint x="540" y="565" /><di:waypoint x="600" y="538" /></bpmndi:BPMNEdge>
       <bpmndi:BPMNShape id="A_Feedback_di" bpmnElement="A_Feedback"><dc:Bounds x="5490" y="937" width="170" height="50" /></bpmndi:BPMNShape>

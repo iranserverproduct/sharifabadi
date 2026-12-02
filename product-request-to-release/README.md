@@ -5,7 +5,7 @@
 - [متن گفتار ویدیو با زمان‌بندی](transcript.md)
 - [فریم‌های منتخب و زمان هر تصویر](frames.md)
 - [BPMN و فلو این فرایند](process/flow.md) · [فایل BPMN](process/request-to-release.bpmn) · [تصویر BPMN](process/request-to-release.png)
-- [ارائه گوگل اسلاید](https://docs.google.com/presentation/d/1SjcRv-Uy_M3l0yBGyO9DexmDW7ZD_yodlZkJyub7xfg/edit)
+- [ارائه گوگل اسلاید](https://docs.google.com/presentation/d/10QMFHIcQvnWgFLLjTCn52k7k-XqqopxXZMnQ1rcB_34/edit)
 
 ## ساختار Dual Track
 
@@ -33,7 +33,7 @@
 
 در مثال بتل، استراتژی کلان به مأموریت‌هایی تقسیم می‌شود که هر محصول سهمی از آن‌ها را پیش می‌برد. سند Discovery خروجی بتل را مجموعه‌ای از هدف‌ها، اقدام‌های پیشنهادی فصل، اولویت و شاخص سنجش توصیف می‌کند. این تصمیم‌ها می‌توانند به Epic یا Initiative در Jira تبدیل شوند و در برنامه‌ریزی OKR و ظرفیت تیم اثر بگذارند.
 
-[سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) · [شیت استراتژی سرور](https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing)
+[سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) · [شیت استراتژی سرور](https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing) · [شیت اولویت‌بندی RICE و Kano](https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?gid=1747717596#gid=1747717596)
 
 ## ۳. آیتم رودمپ برای توسعه آماده می‌شود
 

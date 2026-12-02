@@ -32,6 +32,7 @@ def build():
              "<li><strong>بعد از Release Note:</strong> سنجش اثر با معیار BRD/PRD و KR دوباره کار محصول است و ورودی Discovery بعدی می‌شود.</li>"
              "<li>دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند.</li></ul>")
     h.append("<h2>قواعد</h2><ul>")
+    h.append(f"<li><strong>اولویت‌بندی:</strong> محصول با RICE و Kano اولویت می‌دهد ({a('prioritization')}). ترتیب نهایی ممکن است با تجربه مدیر محصول یا فشار ذی‌نفع ارشد تغییر کند.</li>")
     h.append(f"<li><strong>SLA:</strong> کمترین مقدار ذکرشده در منابع: در انتظار بررسی {SLA['review']}، شفاف‌سازی {SLA['clarify']}، "
              f"Triage {SLA['triage']}، آماده‌سازی PRD {SLA['prd']}، تأیید PRD {SLA['prd_approve']}.</li>")
     h.append("<li><strong>Pro-Task:</strong> مسیر Unplanned، مستقیم به تیم Delivery مربوط؛ بدون Triage و رودمپ.</li>")

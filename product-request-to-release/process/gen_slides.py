@@ -281,8 +281,8 @@ def s_triage():
     card(s, 20, 100, 335, 255, C[4], "معیارهای اولویت", [
         "هم‌راستایی با استراتژی، بتل و OKR", "امتیاز RICE: Reach، Impact، Confidence، Effort",
         "دسته Kano: Must-be، Performance، Excitement", "ارزش و فوریت کسب‌وکاری، پیچیدگی و ریسک",
-        "قضاوت مدیر محصول و درخواست ذی‌نفع ارشد؛ ترتیب نهایی لزوماً همان ترتیب RICE نیست"], ["strategy_sheet", "discovery"], size=12)
-    footer_links(s, ["strategy_sheet", "discovery", "pro_dev_guide"])
+        "ترتیب نهایی ممکن است با تجربه مدیر محصول یا فشار ذی‌نفع ارشد تغییر کند"], ["prioritization", "discovery"], size=12)
+    footer_links(s, ["prioritization", "discovery", "pro_dev_guide"])
 
 
 def s_protask():
@@ -307,7 +307,7 @@ def s_roadmap():
         "Needs More Data / Discarded: توقف یا بایگانی فرصتی که ارزش توسعه ندارد",
         "افق زمانی Now / Next / Later: Now همان کارهای فصل جاری و وابسته به OKR است",
     ], 12))
-    footer_links(s, ["roadmap", "roadmap_guide", "brd_prd_guide", "collab"])
+    footer_links(s, ["roadmap", "roadmap_guide", "prioritization", "brd_prd_guide", "collab"])
 
 
 def s_ready():
@@ -413,7 +413,7 @@ def s_resources():
     header(s, 0, "همه لینک‌ها و فایل‌ها", color=NAVY)
     groups = [
         ("ورودی و Triage", ["pro_dev", "pro_task", "pro_dev_guide", "brd", "brd_1405", "brd_prd_guide", "customer_insights"]),
-        ("استراتژی و رودمپ", ["discovery", "strategy_sheet", "roadmap", "roadmap_guide", "collab"]),
+        ("استراتژی و رودمپ", ["discovery", "strategy_sheet", "prioritization", "roadmap", "roadmap_guide", "collab"]),
         ("اجرا، ریلیز و سنجش", ["scrum", "processes", "release_notes", "release_note_guide", "okr", "perf_reports"]),
     ]
     xs = [476, 248, 20]

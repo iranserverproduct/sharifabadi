@@ -26,6 +26,7 @@ L = {
     "customer_insights": "https://doc.greenweb.ir/spaces/pro/pages/223150743/Customer+Insights",
     "release_note_guide": "https://doc.greenweb.ir/spaces/pro/pages/269942895/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%AB%D8%A8%D8%AA+%D8%B1%DB%8C%D9%84%DB%8C%D8%B2+%D9%86%D9%88%D8%AA",
     "perf_reports": "https://doc.greenweb.ir/spaces/pro/pages/278661331/Performance+Reports",
+    "prioritization": "https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?gid=1747717596#gid=1747717596",
 }
 
 LINK_TITLES = {
@@ -47,6 +48,7 @@ LINK_TITLES = {
     "customer_insights": "Customer Insights و NPS",
     "release_note_guide": "دستورالعمل ثبت ریلیز نوت",
     "perf_reports": "Performance Reports",
+    "prioritization": "شیت اولویت‌بندی RICE و Kano",
 }
 
 # SLA — کمترین مقدار ذکرشده در منابع
@@ -89,7 +91,7 @@ N = [
     # --- Pro-Dev triage (PM)
     ("T_Review", "user", "در انتظار بررسی: کنترل محصول، Assignee و Component — SLA ۲ روز", "Lane_PM", 0, 2, ["pro_dev_guide"], "review"),
     ("T_Clarify", "user", "شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز", "Lane_PM", 0, 3, ["pro_dev_guide", "brd_1405", "brd_prd_guide"], "clarify"),
-    ("T_Triage", "user", "Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری", "Lane_PM", 0, 4, ["discovery", "strategy_sheet"], "triage"),
+    ("T_Triage", "user", "Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری", "Lane_PM", 0, 4, ["prioritization", "discovery"], "triage"),
     ("G_Decision", "xor", "تصمیم Triage", "Lane_PM", 0, 5, [], None),
     ("T_Split", "user", "تقسیم درخواست", "Lane_PM", 1, 4, ["pro_dev_guide"], None),
     ("T_Reject", "user", "لغو و ثبت دلیل در کامنت", "Lane_PM", 1, 6, ["pro_dev_guide"], None),
@@ -100,7 +102,7 @@ N = [
     # --- Pro-Task (PM)
 
     # --- roadmap (PM)
-    ("T_Backlog", "user", "Product Backlog رودمپ: ثبت اپیک و اولویت", "Lane_PM", 0, 6, ["roadmap", "roadmap_guide"], None),
+    ("T_Backlog", "user", "Product Backlog رودمپ: ثبت اپیک و اولویت", "Lane_PM", 0, 6, ["roadmap", "roadmap_guide", "prioritization"], None),
     ("T_Problem", "user", "Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD", "Lane_PM", 0, 7, ["roadmap_guide", "brd_prd_guide", "discovery"], "prd"),
     ("G_Value", "xor", "ارزش توسعه دارد؟", "Lane_PM", 0, 8, [], None),
     ("T_Discard", "user", "Needs More Data / Discarded", "Lane_PM", 1, 8, ["roadmap_guide"], None),
@@ -220,6 +222,7 @@ def track_of(n):
 
 
 ANNOTATIONS = [
+    ("A_Priority", "اولویت با RICE و Kano؛ ترتیب نهایی ممکن است با تجربه مدیر محصول یا فشار ذی‌نفع ارشد تغییر کند", "T_Backlog"),
     ("A_Unplanned", "Pro-Task: نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری؛ مستقیم به تیم Delivery. Discovery فقط مطلع می‌شود", "T_ProTask"),
     ("A_Feedback", "بازخورد دمو، داده استفاده و تیکت‌ها ← ورودی Product Backlog بعدی", "T_Measure"),
 ]
@@ -433,10 +436,14 @@ def build():
             ax, ay = b["x"] + 40, b["y"] + b["h"] + 70
         if ref == "T_ProTask":
             ax, ay = b["x"] + 190, b["y"] - 10
-        di.append(f'      <bpmndi:BPMNShape id="{aid}_di" bpmnElement="{aid}"><dc:Bounds x="{ax:.0f}" y="{ay:.0f}" width="{230 if ref == 'T_ProTask' else 170}" height="50" /></bpmndi:BPMNShape>')
+        if ref == "T_Backlog":
+            ax, ay = b["x"] + 160, b["y"] - 100
+        di.append(f'      <bpmndi:BPMNShape id="{aid}_di" bpmnElement="{aid}"><dc:Bounds x="{ax:.0f}" y="{ay:.0f}" width="{230 if ref in ('T_ProTask', 'T_Backlog') else 170}" height="50" /></bpmndi:BPMNShape>')
         di.append(f'      <bpmndi:BPMNEdge id="Assoc_{aid}_di" bpmnElement="Assoc_{aid}">'
                   + (f'<di:waypoint x="{b["x"] + b["w"]:.0f}" y="{b["cy"]:.0f}" /><di:waypoint x="{ax:.0f}" y="{ay + 25:.0f}" />'
                      if ref == "T_ProTask" else
+                     f'<di:waypoint x="{b["x"] + b["w"]:.0f}" y="{b["y"] + 10:.0f}" /><di:waypoint x="{ax:.0f}" y="{ay + 40:.0f}" />'
+                     if ref == "T_Backlog" else
                      f'<di:waypoint x="{b["cx"]:.0f}" y="{b["y"] + (b["h"] if ay > b["y"] else 0):.0f}" />'
                      f'<di:waypoint x="{ax + 40:.0f}" y="{ay + (0 if ay > b["y"] else 50):.0f}" />')
                   + '</bpmndi:BPMNEdge>')

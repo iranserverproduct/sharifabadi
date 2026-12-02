@@ -21,6 +21,7 @@
 
 ## قواعد این نسخه
 
+- **اولویت‌بندی:** محصول با RICE و Kano اولویت می‌دهد ([شیت اولویت‌بندی](https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?gid=1747717596#gid=1747717596)). ترتیب نهایی ممکن است با تجربه مدیر محصول یا فشار ذی‌نفع ارشد تغییر کند.
 - **SLA:** هر جا منابع چند عدد گفته‌اند، کمترین مقدار آمده است: در انتظار بررسی ۲ روز، شفاف‌سازی ۱۰ روز، پاسخ اولیه Triage ۷ روز کاری، آماده‌سازی PRD حداقل ۴ روز، تأیید PRD ۲ روز.
 - **Pro-Task:** مسیر Unplanned، مستقیم به Delivery؛ بخش Dual Track را ببینید.
 - **پس از ریلیز:** بعد از تست موفق Production، سه کار موازی انجام می‌شود: انتشار [Release Note در Confluence](https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes)، دمو برای ذی‌نفعان در Sprint Review، و مستندسازی و آموزش. بعد اثر با معیار BRD/PRD و KR سنجیده می‌شود.
@@ -160,7 +161,7 @@ flowchart TD
   click T_ProTask href "https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161" _blank
   click T_Review href "https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900" _blank
   click T_Clarify href "https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900" _blank
-  click T_Triage href "https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing" _blank
+  click T_Triage href "https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?gid=1747717596#gid=1747717596" _blank
   click T_Split href "https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900" _blank
   click T_Reject href "https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900" _blank
   click T_Future href "https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900" _blank
@@ -217,7 +218,7 @@ flowchart TD
 |---|---|---|---|
 | در انتظار بررسی: کنترل محصول، Assignee و Component — SLA ۲ روز | مدیر محصول | حداکثر ۲ روز | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) |
 | شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز | مدیر محصول | حداکثر ۱۰ روز | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) · [BRDهای ۱۴۰۵](https://doc.greenweb.ir/spaces/pro/pages/343146536/BRD-1405) · [دستورالعمل BRD و PRD](https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD) |
-| Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری | مدیر محصول | پاسخ اولیه حداکثر ۷ روز کاری | [سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) · [شیت استراتژی سرور](https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing) |
+| Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری | مدیر محصول | پاسخ اولیه حداکثر ۷ روز کاری | [شیت اولویت‌بندی RICE و Kano](https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?gid=1747717596#gid=1747717596) · [سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) |
 | تصمیم Triage | مدیر محصول | — | — |
 | تقسیم درخواست | مدیر محصول | — | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) |
 | لغو و ثبت دلیل در کامنت | مدیر محصول | — | [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900) |
@@ -227,7 +228,7 @@ flowchart TD
 
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
-| Product Backlog رودمپ: ثبت اپیک و اولویت | مدیر محصول | — | [رودمپ Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393) · [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) |
+| Product Backlog رودمپ: ثبت اپیک و اولویت | مدیر محصول | — | [رودمپ Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393) · [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) · [شیت اولویت‌بندی RICE و Kano](https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?gid=1747717596#gid=1747717596) |
 | Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD | مدیر محصول | حداقل ۴ روز (۴ تا ۶ روز بسته به حجم) | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) · [دستورالعمل BRD و PRD](https://doc.greenweb.ir/spaces/pro/pages/269944673/%D8%AF%D8%B3%D8%AA%D9%88%D8%B1%D8%A7%D9%84%D8%B9%D9%85%D9%84+%D8%A7%DB%8C%D8%AC%D8%A7%D8%AF+%D9%88+%D9%85%D8%AF%DB%8C%D8%B1%DB%8C%D8%AA+%D8%A7%D8%B3%D9%86%D8%A7%D8%AF+PRD+%D9%88+BRD) · [سند Product Discovery](https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing) |
 | ارزش توسعه دارد؟ | مدیر محصول | — | — |
 | Needs More Data / Discarded | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) |
