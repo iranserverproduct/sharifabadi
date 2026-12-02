@@ -10,16 +10,16 @@ import pathlib
 L = {
     "pro_task": "https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161",
     "pro_dev": "https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160",
-    "brd": "https://doc.greenweb.ir/spaces/pro/pages/278661365/",
-    "pro_dev_guide": "https://doc.greenweb.ir/spaces/pro/pages/289046900/",
+    "brd": "https://doc.greenweb.ir/pages/viewpage.action?pageId=278661365",
+    "pro_dev_guide": "https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900",
     "discovery": "https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing",
     "strategy_sheet": "https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing",
     "roadmap": "https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393",
-    "roadmap_guide": "https://doc.greenweb.ir/spaces/pro/pages/361040864/",
-    "collab": "https://doc.greenweb.ir/spaces/pro/pages/361038544/",
+    "roadmap_guide": "https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864",
+    "collab": "https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84",
     "scrum": "https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355",
     "processes": "https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines",
-    "okr": "https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&groupIds=%5B22%5D",
+    "okr": "https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&assigneeIds=%5B0%5D&groupIds=%5B22%5D&gradeTypes=%5B0%5D&OKRTypeIds=%5B0%5D&dueDates=null&startDates=null&lastGradeUpdateDates=null&lastComment=%5B0%2Cnull%5D&labelIds=%5B0%5D&stakeholderIds=%5B0%5D&sortOrder=%5B%5D&sortChildren=false&cff=%5B%5D&expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D",
     "release_notes": "https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes",
 }
 
@@ -88,9 +88,6 @@ N = [
     ("E_Future", "end", "در صف آینده", "Lane_PM", 2, 6, [], None),
 
     # --- Pro-Task (PM)
-    ("G_TaskType", "xor", "نیاز به توسعه در اسپرینت؟", "Lane_PM", 2, 2, [], None),
-    ("T_TaskDo", "user", "انجام در Pro-Task تا Done", "Lane_PM", 2, 3, ["pro_task"], None),
-    ("E_TaskDone", "end", "تسک انجام شد", "Lane_PM", 2, 4, [], None),
 
     # --- roadmap (PM)
     ("T_Backlog", "user", "Product Backlog رودمپ: ثبت اپیک و اولویت", "Lane_PM", 0, 6, ["roadmap", "roadmap_guide"], None),
@@ -107,6 +104,7 @@ N = [
 
     # --- sprint (Dev)
     ("T_Refine", "user", "Refinement: شکستن اپیک به Story، معیار پذیرش، برآورد", "Lane_Dev", 0, 15, ["scrum", "collab"], None),
+    ("T_Unplanned", "user", "کار Unplanned: ورود مستقیم به بورد تیم Delivery مربوط", "Lane_Dev", 1, 16, ["pro_task", "scrum"], None),
     ("T_Planning", "user", "Sprint Planning: ورود به Sprint Backlog و تعیین مالک", "Lane_Dev", 0, 16, ["scrum"], None),
     ("T_Develop", "user", "Dev in Progress", "Lane_Dev", 0, 17, ["scrum"], None),
     ("T_CodeReview", "user", "Code Review", "Lane_Dev", 0, 18, ["scrum", "processes"], None),
@@ -141,10 +139,8 @@ F = [
     ("S_DevNeed", "T_ProDev", "", "h"),
     ("T_ProDev", "T_Review", "", "h"),
     ("S_TaskNeed", "T_ProTask", "", "h"),
-    ("T_ProTask", "G_TaskType", "", "h"),
-    ("G_TaskType", "T_TaskDo", "خیر", "h"),
-    ("T_TaskDo", "E_TaskDone", "", "h"),
-    ("G_TaskType", "T_Planning", "بله", "protask"),
+    ("T_ProTask", "T_Unplanned", "Unplanned", "v"),
+    ("T_Unplanned", "T_Develop", "", "hv"),
 
     ("T_Review", "T_Clarify", "", "h"),
     ("T_Clarify", "T_Triage", "", "h"),
@@ -206,12 +202,15 @@ TRACK_FA = {"discovery": "Discovery (محصول)", "delivery": "Delivery (تیم
 
 
 def track_of(n):
+    if n[0] in ("T_ProTask", "S_TaskNeed"):
+        return "delivery"
     for _, _, c0, c1, t in TRACKS:
         if c0 <= n[5] <= c1:
             return t
 
 
 ANNOTATIONS = [
+    ("A_Unplanned", "Pro-Task: نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری؛ مستقیم به تیم Delivery. Discovery فقط مطلع می‌شود", "T_ProTask"),
     ("A_Feedback", "بازخورد دمو، داده استفاده و تیکت‌ها ← ورودی Product Backlog بعدی", "T_Measure"),
 ]
 
@@ -422,10 +421,15 @@ def build():
         ax, ay = b["x"] - 20, b["y"] - 75 if ref != "T_Measure" else b["y"] + b["h"] + 150
         if ref == "T_Measure":
             ax, ay = b["x"] + 40, b["y"] + b["h"] + 70
-        di.append(f'      <bpmndi:BPMNShape id="{aid}_di" bpmnElement="{aid}"><dc:Bounds x="{ax:.0f}" y="{ay:.0f}" width="170" height="50" /></bpmndi:BPMNShape>')
+        if ref == "T_ProTask":
+            ax, ay = b["x"] + 190, b["y"] - 10
+        di.append(f'      <bpmndi:BPMNShape id="{aid}_di" bpmnElement="{aid}"><dc:Bounds x="{ax:.0f}" y="{ay:.0f}" width="{230 if ref == 'T_ProTask' else 170}" height="50" /></bpmndi:BPMNShape>')
         di.append(f'      <bpmndi:BPMNEdge id="Assoc_{aid}_di" bpmnElement="Assoc_{aid}">'
-                  f'<di:waypoint x="{b["cx"]:.0f}" y="{b["y"] + (b["h"] if ay > b["y"] else 0):.0f}" />'
-                  f'<di:waypoint x="{ax + 40:.0f}" y="{ay + (0 if ay > b["y"] else 50):.0f}" /></bpmndi:BPMNEdge>')
+                  + (f'<di:waypoint x="{b["x"] + b["w"]:.0f}" y="{b["cy"]:.0f}" /><di:waypoint x="{ax:.0f}" y="{ay + 25:.0f}" />'
+                     if ref == "T_ProTask" else
+                     f'<di:waypoint x="{b["cx"]:.0f}" y="{b["y"] + (b["h"] if ay > b["y"] else 0):.0f}" />'
+                     f'<di:waypoint x="{ax + 40:.0f}" y="{ay + (0 if ay > b["y"] else 50):.0f}" />')
+                  + '</bpmndi:BPMNEdge>')
     for gid, gname, c0, c1, _ in TRACKS:
         gx0 = X0 + LANE_LABEL + 40 + c0 * COL_W - 25
         gx1 = X0 + LANE_LABEL + 40 + c1 * COL_W + TASK_W + 25

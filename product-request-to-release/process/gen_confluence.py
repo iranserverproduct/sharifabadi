@@ -23,18 +23,18 @@ def build():
     h.append("<h2>ساختار Dual Track</h2>")
     h.append(f"<p>تیم محصول و توسعه با ساختار Dual Track کار می‌کنند ({a('collab')}).</p>")
     h.append("<table><tbody><tr><th>Track</th><th>مالک</th><th>از کجا تا کجا</th><th>خروجی</th></tr>"
-             "<tr><td><strong>Discovery</strong></td><td>تیم محصول</td><td>از ورود درخواست (Pro-Dev، Pro-Task، Discovery، بتل) تا Ready for Development</td>"
+             "<tr><td><strong>Discovery</strong></td><td>تیم محصول</td><td>از ورود درخواست (Pro-Dev، Discovery، بتل) تا Ready for Development</td>"
              "<td>مسئله اعتبارسنجی‌شده، اولویت، PRD، طرح Figma و تأیید CPO</td></tr>"
-             "<tr><td><strong>Delivery</strong></td><td>تیم توسعه</td><td>از ورود به بورد تیم توسعه (Refinement، Planning، اسپرینت، QA، استقرار) تا Release Note</td>"
+             "<tr><td><strong>Delivery</strong></td><td>تیم توسعه</td><td>از ورود به بورد تیم توسعه (Refinement، Planning، اسپرینت، QA، استقرار) تا Release Note؛ به‌علاوه کارهای Unplanned از Pro-Task</td>"
              "<td>قابلیت منتشرشده روی Production و اعلام‌شده در Release Notes</td></tr></tbody></table>")
     h.append("<ul><li><strong>مرز دو Track:</strong> کارت Ready for Development و ورود به جلسه Refinement. هر گام قبل از ورود به بورد توسعه Discovery است.</li>"
-             "<li><strong>Pro-Task:</strong> تصمیم مسیر در Discovery گرفته می‌شود؛ کاری که توسعه لازم دارد از Sprint Planning وارد Delivery می‌شود.</li>"
+             "<li><strong>Pro-Task:</strong> کار Unplanned است: نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری. مستقیم وارد بورد تیم Delivery مربوط می‌شود و تیم Discovery فقط در جریان قرار می‌گیرد.</li>"
              "<li><strong>بعد از Release Note:</strong> سنجش اثر با معیار BRD/PRD و KR دوباره کار محصول است و ورودی Discovery بعدی می‌شود.</li>"
              "<li>دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند.</li></ul>")
     h.append("<h2>قواعد</h2><ul>")
     h.append(f"<li><strong>SLA:</strong> کمترین مقدار ذکرشده در منابع: در انتظار بررسی {SLA['review']}، شفاف‌سازی {SLA['clarify']}، "
              f"Triage {SLA['triage']}، آماده‌سازی PRD {SLA['prd']}، تأیید PRD {SLA['prd_approve']}.</li>")
-    h.append("<li><strong>Pro-Task:</strong> یا در خود بورد تا Done انجام می‌شود، یا اگر توسعه لازم دارد مستقیم وارد Sprint Planning بورد اسکرام می‌شود.</li>")
+    h.append("<li><strong>Pro-Task:</strong> مسیر Unplanned، مستقیم به تیم Delivery مربوط؛ بدون Triage و رودمپ.</li>")
     h.append(f"<li><strong>پس از ریلیز:</strong> انتشار در {a('release_notes')}، دمو برای ذی‌نفعان در Sprint Review، و مستندسازی و آموزش به‌صورت موازی؛ "
              "سپس سنجش اثر با معیار BRD/PRD و KR و بستن درخواست.</li></ul>")
     h.append("<h2>فلوچارت</h2>")

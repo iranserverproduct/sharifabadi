@@ -5,11 +5,11 @@
 - [متن گفتار ویدیو با زمان‌بندی](transcript.md)
 - [فریم‌های منتخب و زمان هر تصویر](frames.md)
 - [BPMN و فلو این فرایند](process/flow.md) · [فایل BPMN](process/request-to-release.bpmn) · [تصویر BPMN](process/request-to-release.png)
-- [ارائه گوگل اسلاید](https://docs.google.com/presentation/d/1Wi7g1XoYhd2uUsg25_Pxx6HIyzslL44ha0ui9K1ipv4/edit)
+- [ارائه گوگل اسلاید](https://docs.google.com/presentation/d/1du9imfzqNQUhpkc-CVthMJXWZPEW3EwB60DqgsIqxBM/edit)
 
 ## ساختار Dual Track
 
-تیم محصول و توسعه با ساختار Dual Track کار می‌کنند ([ساختار و شیوه همکاری توسعه محصول](https://doc.greenweb.ir/spaces/pro/pages/361038544/)). **Discovery** مسئولیت محصول است و از ورود درخواست تا Ready for Development را پوشش می‌دهد (بخش‌های ۱ تا ۳ این سند). **Delivery** مسئولیت تیم توسعه است و از ورود کار به بورد تیم توسعه، یعنی Refinement و Planning، تا Release Note ادامه دارد (بخش‌های ۴ و ۵). سنجش اثر بعد از ریلیز (بخش ۶) دوباره کار محصول است و ورودی Discovery بعدی می‌شود.
+تیم محصول و توسعه با ساختار Dual Track کار می‌کنند ([ساختار و شیوه همکاری توسعه محصول](https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84)). **Discovery** مسئولیت محصول است و از ورود درخواست تا Ready for Development را پوشش می‌دهد (بخش‌های ۱ تا ۳ این سند). کارهای Unplanned از Pro-Task از Discovery عبور نمی‌کنند و مستقیم به Delivery می‌روند. **Delivery** مسئولیت تیم توسعه است و از ورود کار به بورد تیم توسعه، یعنی Refinement و Planning، تا Release Note ادامه دارد (بخش‌های ۴ و ۵). سنجش اثر بعد از ریلیز (بخش ۶) دوباره کار محصول است و ورودی Discovery بعدی می‌شود.
 
 ## ۱. درخواست وارد می‌شود
 
@@ -17,9 +17,9 @@
 
 در Pro-Task کارهایی مثل پیگیری مسئله، جلسه، درخواست‌های دیگر و تغییرات ظاهری با Backlog، To Do، In Progress، Pending و Done دیده می‌شوند. Pro-Dev گردش درخواست‌های توسعه‌محور را نشان می‌دهد. ستون‌های دیده‌شده شامل انتظار بررسی، شفاف‌سازی، آماده‌سازی BRD، تقسیم درخواست، توسعه در آینده، بک‌لاگ محصول، آماده‌سازی PRD و تأیید ذی‌نفع است. ستون‌ها مجموعه وضعیت‌های ممکن را نشان می‌دهند.
 
-در گفتار ویدیو برای Pro-Task مثال کاری مطرح می‌شود که فعلاً فرایند خودکار ندارد و باید دستی انجام شود. بخشی از کارهای Pro-Task که توسعه لازم دارند مستقیم وارد Sprint Planning بورد اسکرام توسعه می‌شوند. برای Pro-Dev، توضیح ویدیو این است که درخواست توسعه پس از تأیید می‌تواند به بک‌لاگ رودمپ تیم مربوط برسد. نیازهای کشف‌شده از گفت‌وگو با مشتری و دیگر خروجی‌های Discovery هم می‌توانند وارد همان بک‌لاگ شوند.
+در گفتار ویدیو برای Pro-Task مثال کاری مطرح می‌شود که فعلاً فرایند خودکار ندارد و باید دستی انجام شود. کارهای Pro-Task، Unplanned هستند: نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری که باید همان لحظه حل شود. این کارها مستقیم وارد بورد تیم Delivery مربوط می‌شوند و تیم Discovery فقط در جریان قرار می‌گیرد. برای Pro-Dev، توضیح ویدیو این است که درخواست توسعه پس از تأیید می‌تواند به بک‌لاگ رودمپ تیم مربوط برسد. نیازهای کشف‌شده از گفت‌وگو با مشتری و دیگر خروجی‌های Discovery هم می‌توانند وارد همان بک‌لاگ شوند.
 
-[Pro-Task](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161&selectedIssue=PRO-11990&quickFilter=1061#) · [Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160&selectedIssue=PRO-11001#) · [تحلیل فرایند BRD](https://doc.greenweb.ir/spaces/pro/pages/278661365/) · [راهنمای Pro-Dev](https://doc.greenweb.ir/spaces/pro/pages/289046900/)
+[Pro-Task](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161&selectedIssue=PRO-11990&quickFilter=1061#) · [Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160&selectedIssue=PRO-11001#) · [تحلیل فرایند BRD](https://doc.greenweb.ir/pages/viewpage.action?pageId=278661365) · [راهنمای Pro-Dev](https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900)
 
 ## ۲. محصول درخواست را بررسی و اولویت‌بندی می‌کند
 
@@ -50,7 +50,7 @@
 
 رودمپ Cloud آیتم‌های فصل جاری را در Now و کارهای فصل‌های بعد را در Next نشان می‌دهد. در توضیح ویدیو، این دسته‌بندی در چارچوب Now–Next–Later است و امکان قرارگرفتن کار در افق دورتر را هم پوشش می‌دهد. مدیر محصول مالک روشن‌کردن مسئله، نگهداری رودمپ و پیگیری نتیجه برای ذی‌نفع است. طراحی و توسعه در تعریف راهکار و امکان‌سنجی مشارکت می‌کنند. مدیر Delivery ظرفیت و تعهد تحویل را دنبال می‌کند و Tech Lead در تصمیم‌های فنی، معماری و استانداردها نقش دارد.
 
-[رودمپ محصول Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393&selectedIssue=ISDPC-2668#) · [راهنمای رودمپ](https://doc.greenweb.ir/spaces/pro/pages/361040864/) · [ساختار همکاری](https://doc.greenweb.ir/spaces/pro/pages/361038544/)
+[رودمپ محصول Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393&selectedIssue=ISDPC-2668#) · [راهنمای رودمپ](https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864) · [ساختار همکاری](https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84)
 
 ## ۴. Story یا Task وارد اسپرینت می‌شود
 

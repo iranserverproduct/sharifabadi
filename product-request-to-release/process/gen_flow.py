@@ -13,8 +13,8 @@ SHAPE = {
 PHASES = [
     ("۱. ورودی‌ها", ["S_Quarter", "T_Strategy", "T_OKR", "S_Insight", "S_DevNeed", "T_ProDev", "S_TaskNeed", "T_ProTask"], "discovery"),
     ("۲. بررسی و Triage در Pro-Dev", ["T_Review", "T_Clarify", "T_Triage", "G_Decision", "T_Split", "T_Reject", "E_Rejected", "T_Future", "E_Future"], "discovery"),
-    ("۳. تصمیم مسیر Pro-Task", ["G_TaskType", "T_TaskDo", "E_TaskDone"], "discovery"),
-    ("۴. رودمپ تا Ready for Development", ["T_Backlog", "T_Problem", "G_Value", "T_Discard", "E_Discarded", "T_Concept", "T_UX", "T_StakeApprove", "T_CPO", "G_CPO", "T_Ready"], "discovery"),
+    ("۳. رودمپ تا Ready for Development", ["T_Backlog", "T_Problem", "G_Value", "T_Discard", "E_Discarded", "T_Concept", "T_UX", "T_StakeApprove", "T_CPO", "G_CPO", "T_Ready"], "discovery"),
+    ("۴. Pro-Task: کار Unplanned", ["T_Unplanned"], "delivery"),
     ("۵. بورد توسعه: Refinement تا Production", ["T_Refine", "T_Planning", "T_Develop", "T_CodeReview", "T_PDReview", "T_QA", "G_Bug", "T_Fix", "T_ReadyRel", "T_Deploy", "T_ProdTest", "G_ProdIssue", "T_ProdFix"], "delivery"),
     ("۶. Release Note، دمو و مستندسازی", ["G_Split", "T_ReleaseNote", "T_Demo", "T_Docs", "G_Join"], "delivery"),
     ("۷. سنجش اثر و OKR", ["T_Measure", "E_Done"], "discovery"),
@@ -29,8 +29,8 @@ def label(n):
 def mermaid():
     by_id = {n[0]: n for n in N}
     lines = ["```mermaid", "flowchart TD"]
-    groups = [("DISC", "DISCOVERY TRACK — مسئولیت محصول", [0, 1, 2, 3]),
-              ("DELV", "DELIVERY TRACK — مسئولیت تیم توسعه", [4, 5]),
+    groups = [("DISC", "DISCOVERY TRACK — مسئولیت محصول", [0, 1, 2]),
+              ("DELV", "DELIVERY TRACK — مسئولیت تیم توسعه", [3, 4, 5]),
               ("LEARN", "DISCOVERY — سنجش اثر و یادگیری", [6])]
     for gid, gtitle, idxs in groups:
         lines.append(f'  subgraph {gid}["{gtitle}"]')
@@ -94,18 +94,18 @@ def build():
 
 | Track | مالک | از کجا تا کجا | خروجی |
 |---|---|---|---|
-| **Discovery** | تیم محصول | از ورود درخواست (Pro-Dev، Pro-Task، Discovery، بتل) تا **Ready for Development** | مسئله اعتبارسنجی‌شده، اولویت، PRD، طرح Figma و تأیید CPO |
-| **Delivery** | تیم توسعه | از **ورود به بورد تیم توسعه** (Refinement، Planning، اسپرینت، QA، استقرار) تا **Release Note** | قابلیت منتشرشده روی Production و اعلام‌شده در Release Notes |
+| **Discovery** | تیم محصول | از ورود درخواست (Pro-Dev، Discovery، بتل) تا **Ready for Development** | مسئله اعتبارسنجی‌شده، اولویت، PRD، طرح Figma و تأیید CPO |
+| **Delivery** | تیم توسعه | از **ورود به بورد تیم توسعه** (Refinement، Planning، اسپرینت، QA، استقرار) تا **Release Note**؛ به‌علاوه کارهای Unplanned از Pro-Task | قابلیت منتشرشده روی Production و اعلام‌شده در Release Notes |
 
 - **مرز دو Track:** کارت Ready for Development و ورود به جلسه Refinement. هر گام قبل از ورود به بورد توسعه Discovery است.
-- **Pro-Task:** تصمیم مسیر در Discovery گرفته می‌شود. کاری که توسعه لازم دارد از Sprint Planning وارد Delivery می‌شود.
+- **Pro-Task:** کار Unplanned است: نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری که باید همان لحظه حل شود. مستقیم وارد بورد تیم Delivery مربوط می‌شود و تیم Discovery فقط در جریان قرار می‌گیرد، بدون تمرکز روی پیشبردش.
 - **بعد از Release Note:** سنجش اثر با معیار BRD/PRD و KR دوباره کار محصول است و نتیجه‌اش ورودی Discovery بعدی می‌شود.
 - دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند.
 
 ## قواعد این نسخه
 
 - **SLA:** هر جا منابع چند عدد گفته‌اند، کمترین مقدار آمده است: در انتظار بررسی ۲ روز، شفاف‌سازی ۱۰ روز، پاسخ اولیه Triage ۷ روز کاری، آماده‌سازی PRD حداقل ۴ روز، تأیید PRD ۲ روز.
-- **Pro-Task:** کار کوچک یا پشتیبانی یا در خود Pro-Task تا Done انجام می‌شود، یا اگر توسعه لازم دارد مستقیم وارد Sprint Planning بورد اسکرام می‌شود.
+- **Pro-Task:** مسیر Unplanned، مستقیم به Delivery؛ بخش Dual Track را ببینید.
 - **پس از ریلیز:** بعد از تست موفق Production، سه کار موازی انجام می‌شود: انتشار [Release Note در Confluence]({L['release_notes']})، دمو برای ذی‌نفعان در Sprint Review، و مستندسازی و آموزش. بعد اثر با معیار BRD/PRD و KR سنجیده می‌شود.
 
 ## فلوچارت

@@ -1,12 +1,12 @@
 <div dir="rtl" style="text-align: right;">
 <p>این صفحه مسیر یک درخواست را از ثبت در Pro-Dev یا Pro-Task تا ریلیز، اعلام در Release Notes، دمو و سنجش اثر در OKR نشان می‌دهد. کنار هر گام لینک مستند مربوط آمده است.</p>
 <h2>ساختار Dual Track</h2>
-<p>تیم محصول و توسعه با ساختار Dual Track کار می‌کنند (<a href="https://doc.greenweb.ir/spaces/pro/pages/361038544/">ساختار همکاری و Dual Track</a>).</p>
-<table><tbody><tr><th>Track</th><th>مالک</th><th>از کجا تا کجا</th><th>خروجی</th></tr><tr><td><strong>Discovery</strong></td><td>تیم محصول</td><td>از ورود درخواست (Pro-Dev، Pro-Task، Discovery، بتل) تا Ready for Development</td><td>مسئله اعتبارسنجی‌شده، اولویت، PRD، طرح Figma و تأیید CPO</td></tr><tr><td><strong>Delivery</strong></td><td>تیم توسعه</td><td>از ورود به بورد تیم توسعه (Refinement، Planning، اسپرینت، QA، استقرار) تا Release Note</td><td>قابلیت منتشرشده روی Production و اعلام‌شده در Release Notes</td></tr></tbody></table>
-<ul><li><strong>مرز دو Track:</strong> کارت Ready for Development و ورود به جلسه Refinement. هر گام قبل از ورود به بورد توسعه Discovery است.</li><li><strong>Pro-Task:</strong> تصمیم مسیر در Discovery گرفته می‌شود؛ کاری که توسعه لازم دارد از Sprint Planning وارد Delivery می‌شود.</li><li><strong>بعد از Release Note:</strong> سنجش اثر با معیار BRD/PRD و KR دوباره کار محصول است و ورودی Discovery بعدی می‌شود.</li><li>دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند.</li></ul>
+<p>تیم محصول و توسعه با ساختار Dual Track کار می‌کنند (<a href="https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84">ساختار همکاری و Dual Track</a>).</p>
+<table><tbody><tr><th>Track</th><th>مالک</th><th>از کجا تا کجا</th><th>خروجی</th></tr><tr><td><strong>Discovery</strong></td><td>تیم محصول</td><td>از ورود درخواست (Pro-Dev، Discovery، بتل) تا Ready for Development</td><td>مسئله اعتبارسنجی‌شده، اولویت، PRD، طرح Figma و تأیید CPO</td></tr><tr><td><strong>Delivery</strong></td><td>تیم توسعه</td><td>از ورود به بورد تیم توسعه (Refinement، Planning، اسپرینت، QA، استقرار) تا Release Note؛ به‌علاوه کارهای Unplanned از Pro-Task</td><td>قابلیت منتشرشده روی Production و اعلام‌شده در Release Notes</td></tr></tbody></table>
+<ul><li><strong>مرز دو Track:</strong> کارت Ready for Development و ورود به جلسه Refinement. هر گام قبل از ورود به بورد توسعه Discovery است.</li><li><strong>Pro-Task:</strong> کار Unplanned است: نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری. مستقیم وارد بورد تیم Delivery مربوط می‌شود و تیم Discovery فقط در جریان قرار می‌گیرد.</li><li><strong>بعد از Release Note:</strong> سنجش اثر با معیار BRD/PRD و KR دوباره کار محصول است و ورودی Discovery بعدی می‌شود.</li><li>دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند.</li></ul>
 <h2>قواعد</h2><ul>
 <li><strong>SLA:</strong> کمترین مقدار ذکرشده در منابع: در انتظار بررسی حداکثر ۲ روز، شفاف‌سازی حداکثر ۱۰ روز، Triage پاسخ اولیه حداکثر ۷ روز کاری، آماده‌سازی PRD حداقل ۴ روز (۴ تا ۶ روز بسته به حجم)، تأیید PRD حداکثر ۲ روز.</li>
-<li><strong>Pro-Task:</strong> یا در خود بورد تا Done انجام می‌شود، یا اگر توسعه لازم دارد مستقیم وارد Sprint Planning بورد اسکرام می‌شود.</li>
+<li><strong>Pro-Task:</strong> مسیر Unplanned، مستقیم به تیم Delivery مربوط؛ بدون Triage و رودمپ.</li>
 <li><strong>پس از ریلیز:</strong> انتشار در <a href="https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes">Release Notes</a>، دمو برای ذی‌نفعان در Sprint Review، و مستندسازی و آموزش به‌صورت موازی؛ سپس سنجش اثر با معیار BRD/PRD و KR و بستن درخواست.</li></ul>
 <h2>فلوچارت</h2>
 <p><ac:image ac:width="900"><ri:attachment ri:filename="flowchart.png" /></ac:image></p>
@@ -15,42 +15,41 @@
 <h3>۱. ورودی‌ها — Discovery (محصول)</h3>
 <table><tbody><tr><th>گام</th><th>نقش</th><th>SLA</th><th>مستند</th></tr>
 <tr><td>استراتژی محصول و مأموریت بتل</td><td>استراتژی، بتل، OKR و Discovery</td><td>—</td><td><a href="https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing">سند Product Discovery</a> · <a href="https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing">شیت استراتژی سرور</a></td></tr>
-<tr><td>تعیین OKR فصل</td><td>استراتژی، بتل، OKR و Discovery</td><td>—</td><td><a href="https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;groupIds=%5B22%5D">بورد OKR</a></td></tr>
+<tr><td>تعیین OKR فصل</td><td>استراتژی، بتل، OKR و Discovery</td><td>—</td><td><a href="https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;assigneeIds=%5B0%5D&amp;groupIds=%5B22%5D&amp;gradeTypes=%5B0%5D&amp;OKRTypeIds=%5B0%5D&amp;dueDates=null&amp;startDates=null&amp;lastGradeUpdateDates=null&amp;lastComment=%5B0%2Cnull%5D&amp;labelIds=%5B0%5D&amp;stakeholderIds=%5B0%5D&amp;sortOrder=%5B%5D&amp;sortChildren=false&amp;cff=%5B%5D&amp;expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D">بورد OKR</a></td></tr>
 <tr><td>بینش Discovery، مشتری، MPS و رقبا</td><td>استراتژی، بتل، OKR و Discovery</td><td>—</td><td><a href="https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing">سند Product Discovery</a></td></tr>
-<tr><td>ثبت Product Request در Pro-Dev + پیوست BRD</td><td>ذی‌نفع / درخواست‌دهنده</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160">بورد Pro-Dev</a> · <a href="https://doc.greenweb.ir/spaces/pro/pages/278661365/">تحلیل فرایند BRD</a></td></tr>
+<tr><td>ثبت Product Request در Pro-Dev + پیوست BRD</td><td>ذی‌نفع / درخواست‌دهنده</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160">بورد Pro-Dev</a> · <a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=278661365">تحلیل فرایند BRD</a></td></tr>
 <tr><td>ثبت تسک در Pro-Task</td><td>ذی‌نفع / درخواست‌دهنده</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161">بورد Pro-Task</a></td></tr>
 </tbody></table>
 <h3>۲. بررسی و Triage در Pro-Dev — Discovery (محصول)</h3>
 <table><tbody><tr><th>گام</th><th>نقش</th><th>SLA</th><th>مستند</th></tr>
-<tr><td>در انتظار بررسی: کنترل محصول، Assignee و Component — SLA ۲ روز</td><td>مدیر محصول</td><td>حداکثر ۲ روز</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/289046900/">راهنمای Pro-Dev</a></td></tr>
-<tr><td>شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز</td><td>مدیر محصول</td><td>حداکثر ۱۰ روز</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/289046900/">راهنمای Pro-Dev</a></td></tr>
+<tr><td>در انتظار بررسی: کنترل محصول، Assignee و Component — SLA ۲ روز</td><td>مدیر محصول</td><td>حداکثر ۲ روز</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900">راهنمای Pro-Dev</a></td></tr>
+<tr><td>شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز</td><td>مدیر محصول</td><td>حداکثر ۱۰ روز</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900">راهنمای Pro-Dev</a></td></tr>
 <tr><td>Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری</td><td>مدیر محصول</td><td>پاسخ اولیه حداکثر ۷ روز کاری</td><td><a href="https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing">سند Product Discovery</a> · <a href="https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing">شیت استراتژی سرور</a></td></tr>
 <tr><td>تصمیم Triage</td><td>مدیر محصول</td><td>—</td><td>—</td></tr>
-<tr><td>تقسیم درخواست</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/289046900/">راهنمای Pro-Dev</a></td></tr>
-<tr><td>لغو و ثبت دلیل در کامنت</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/289046900/">راهنمای Pro-Dev</a></td></tr>
-<tr><td>انتقال به «توسعه در آینده»</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/289046900/">راهنمای Pro-Dev</a></td></tr>
+<tr><td>تقسیم درخواست</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900">راهنمای Pro-Dev</a></td></tr>
+<tr><td>لغو و ثبت دلیل در کامنت</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900">راهنمای Pro-Dev</a></td></tr>
+<tr><td>انتقال به «توسعه در آینده»</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900">راهنمای Pro-Dev</a></td></tr>
 </tbody></table>
-<h3>۳. تصمیم مسیر Pro-Task — Discovery (محصول)</h3>
+<h3>۳. رودمپ تا Ready for Development — Discovery (محصول)</h3>
 <table><tbody><tr><th>گام</th><th>نقش</th><th>SLA</th><th>مستند</th></tr>
-<tr><td>نیاز به توسعه در اسپرینت؟</td><td>مدیر محصول</td><td>—</td><td>—</td></tr>
-<tr><td>انجام در Pro-Task تا Done</td><td>مدیر محصول</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161">بورد Pro-Task</a></td></tr>
-</tbody></table>
-<h3>۴. رودمپ تا Ready for Development — Discovery (محصول)</h3>
-<table><tbody><tr><th>گام</th><th>نقش</th><th>SLA</th><th>مستند</th></tr>
-<tr><td>Product Backlog رودمپ: ثبت اپیک و اولویت</td><td>مدیر محصول</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393">رودمپ Cloud</a> · <a href="https://doc.greenweb.ir/spaces/pro/pages/361040864/">راهنمای رودمپ</a></td></tr>
-<tr><td>Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD</td><td>مدیر محصول</td><td>حداقل ۴ روز (۴ تا ۶ روز بسته به حجم)</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/361040864/">راهنمای رودمپ</a> · <a href="https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing">سند Product Discovery</a></td></tr>
+<tr><td>Product Backlog رودمپ: ثبت اپیک و اولویت</td><td>مدیر محصول</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393">رودمپ Cloud</a> · <a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864">راهنمای رودمپ</a></td></tr>
+<tr><td>Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD</td><td>مدیر محصول</td><td>حداقل ۴ روز (۴ تا ۶ روز بسته به حجم)</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864">راهنمای رودمپ</a> · <a href="https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing">سند Product Discovery</a></td></tr>
 <tr><td>ارزش توسعه دارد؟</td><td>مدیر محصول</td><td>—</td><td>—</td></tr>
-<tr><td>Needs More Data / Discarded</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/361040864/">راهنمای رودمپ</a></td></tr>
-<tr><td>Concept &amp; Ideation: راهکار و وایرفریم</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/361040864/">راهنمای رودمپ</a></td></tr>
-<tr><td>UX &amp; Specification: Figma و تکمیل PRD — حداقل ۴ روز</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/361040864/">راهنمای رودمپ</a> · <a href="https://doc.greenweb.ir/spaces/pro/pages/361038544/">ساختار همکاری و Dual Track</a></td></tr>
-<tr><td>تأیید PRD توسط ذی‌نفع — SLA ۲ روز</td><td>ذی‌نفع / درخواست‌دهنده</td><td>حداکثر ۲ روز</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/289046900/">راهنمای Pro-Dev</a></td></tr>
-<tr><td>CPO Review &amp; Approval</td><td>CPO</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/361040864/">راهنمای رودمپ</a></td></tr>
+<tr><td>Needs More Data / Discarded</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864">راهنمای رودمپ</a></td></tr>
+<tr><td>Concept &amp; Ideation: راهکار و وایرفریم</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864">راهنمای رودمپ</a></td></tr>
+<tr><td>UX &amp; Specification: Figma و تکمیل PRD — حداقل ۴ روز</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864">راهنمای رودمپ</a> · <a href="https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84">ساختار همکاری و Dual Track</a></td></tr>
+<tr><td>تأیید PRD توسط ذی‌نفع — SLA ۲ روز</td><td>ذی‌نفع / درخواست‌دهنده</td><td>حداکثر ۲ روز</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900">راهنمای Pro-Dev</a></td></tr>
+<tr><td>CPO Review &amp; Approval</td><td>CPO</td><td>—</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864">راهنمای رودمپ</a></td></tr>
 <tr><td>تأیید CPO؟</td><td>CPO</td><td>—</td><td>—</td></tr>
-<tr><td>Ready for Development: INVEST، وابستگی، متریک</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/361040864/">راهنمای رودمپ</a></td></tr>
+<tr><td>Ready for Development: INVEST، وابستگی، متریک</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864">راهنمای رودمپ</a></td></tr>
+</tbody></table>
+<h3>۴. Pro-Task: کار Unplanned — Delivery (تیم توسعه)</h3>
+<table><tbody><tr><th>گام</th><th>نقش</th><th>SLA</th><th>مستند</th></tr>
+<tr><td>کار Unplanned: ورود مستقیم به بورد تیم Delivery مربوط</td><td>تیم توسعه (Dev، Design، Tech Lead)</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161">بورد Pro-Task</a> · <a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355">بورد اسکرام Cloud</a></td></tr>
 </tbody></table>
 <h3>۵. بورد توسعه: Refinement تا Production — Delivery (تیم توسعه)</h3>
 <table><tbody><tr><th>گام</th><th>نقش</th><th>SLA</th><th>مستند</th></tr>
-<tr><td>Refinement: شکستن اپیک به Story، معیار پذیرش، برآورد</td><td>تیم توسعه (Dev، Design، Tech Lead)</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355">بورد اسکرام Cloud</a> · <a href="https://doc.greenweb.ir/spaces/pro/pages/361038544/">ساختار همکاری و Dual Track</a></td></tr>
+<tr><td>Refinement: شکستن اپیک به Story، معیار پذیرش، برآورد</td><td>تیم توسعه (Dev، Design، Tech Lead)</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355">بورد اسکرام Cloud</a> · <a href="https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84">ساختار همکاری و Dual Track</a></td></tr>
 <tr><td>Sprint Planning: ورود به Sprint Backlog و تعیین مالک</td><td>تیم توسعه (Dev، Design، Tech Lead)</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355">بورد اسکرام Cloud</a></td></tr>
 <tr><td>Dev in Progress</td><td>تیم توسعه (Dev، Design، Tech Lead)</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355">بورد اسکرام Cloud</a></td></tr>
 <tr><td>Code Review</td><td>تیم توسعه (Dev، Design، Tech Lead)</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355">بورد اسکرام Cloud</a> · <a href="https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines">Processes &amp; Guidelines</a></td></tr>
@@ -68,26 +67,26 @@
 <table><tbody><tr><th>گام</th><th>نقش</th><th>SLA</th><th>مستند</th></tr>
 <tr><td>انتشار Release Note در Confluence</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes">Release Notes</a></td></tr>
 <tr><td>دمو برای ذی‌نفعان در Sprint Review</td><td>مدیر محصول</td><td>—</td><td><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355">بورد اسکرام Cloud</a></td></tr>
-<tr><td>مستندسازی، اطلاع‌رسانی و آموزش</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines">Processes &amp; Guidelines</a> · <a href="https://doc.greenweb.ir/spaces/pro/pages/289046900/">راهنمای Pro-Dev</a></td></tr>
+<tr><td>مستندسازی، اطلاع‌رسانی و آموزش</td><td>مدیر محصول</td><td>—</td><td><a href="https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines">Processes &amp; Guidelines</a> · <a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900">راهنمای Pro-Dev</a></td></tr>
 </tbody></table>
 <h3>۷. سنجش اثر و OKR — Discovery (محصول)</h3>
 <table><tbody><tr><th>گام</th><th>نقش</th><th>SLA</th><th>مستند</th></tr>
-<tr><td>سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست</td><td>مدیر محصول</td><td>—</td><td><a href="https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;groupIds=%5B22%5D">بورد OKR</a> · <a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160">بورد Pro-Dev</a></td></tr>
+<tr><td>سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست</td><td>مدیر محصول</td><td>—</td><td><a href="https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;assigneeIds=%5B0%5D&amp;groupIds=%5B22%5D&amp;gradeTypes=%5B0%5D&amp;OKRTypeIds=%5B0%5D&amp;dueDates=null&amp;startDates=null&amp;lastGradeUpdateDates=null&amp;lastComment=%5B0%2Cnull%5D&amp;labelIds=%5B0%5D&amp;stakeholderIds=%5B0%5D&amp;sortOrder=%5B%5D&amp;sortChildren=false&amp;cff=%5B%5D&amp;expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D">بورد OKR</a> · <a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160">بورد Pro-Dev</a></td></tr>
 </tbody></table>
 <h2>Triage چیست؟</h2>
 <p>Triage مرحله غربال و تصمیم‌گیری اولیه روی درخواست است: مدیر محصول تعیین می‌کند درخواست برای شفاف‌سازی برگردد، تقسیم شود، برای آینده نگه داشته شود، پذیرفته شود یا با دلیل رد شود؛ و اولویت آن را با RICE، Kano، بتل و OKR مشخص می‌کند.</p>
 <h2>منابع</h2><ul>
 <li><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161">بورد Pro-Task</a></li>
 <li><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160">بورد Pro-Dev</a></li>
-<li><a href="https://doc.greenweb.ir/spaces/pro/pages/278661365/">تحلیل فرایند BRD</a></li>
-<li><a href="https://doc.greenweb.ir/spaces/pro/pages/289046900/">راهنمای Pro-Dev</a></li>
+<li><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=278661365">تحلیل فرایند BRD</a></li>
+<li><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=289046900">راهنمای Pro-Dev</a></li>
 <li><a href="https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing">سند Product Discovery</a></li>
 <li><a href="https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing">شیت استراتژی سرور</a></li>
 <li><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393">رودمپ Cloud</a></li>
-<li><a href="https://doc.greenweb.ir/spaces/pro/pages/361040864/">راهنمای رودمپ</a></li>
-<li><a href="https://doc.greenweb.ir/spaces/pro/pages/361038544/">ساختار همکاری و Dual Track</a></li>
+<li><a href="https://doc.greenweb.ir/pages/viewpage.action?pageId=361040864">راهنمای رودمپ</a></li>
+<li><a href="https://doc.greenweb.ir/spaces/pro/pages/361038544/%D8%B3%D8%A7%D8%AE%D8%AA%D8%A7%D8%B1+%D9%88+%D8%B4%DB%8C%D9%88%D9%87+%D9%87%D9%85%DA%A9%D8%A7%D8%B1%DB%8C+%D8%AA%D9%88%D8%B3%D8%B9%D9%87+%D9%85%D8%AD%D8%B5%D9%88%D9%84">ساختار همکاری و Dual Track</a></li>
 <li><a href="https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355">بورد اسکرام Cloud</a></li>
 <li><a href="https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines">Processes &amp; Guidelines</a></li>
-<li><a href="https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;groupIds=%5B22%5D">بورد OKR</a></li>
+<li><a href="https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;assigneeIds=%5B0%5D&amp;groupIds=%5B22%5D&amp;gradeTypes=%5B0%5D&amp;OKRTypeIds=%5B0%5D&amp;dueDates=null&amp;startDates=null&amp;lastGradeUpdateDates=null&amp;lastComment=%5B0%2Cnull%5D&amp;labelIds=%5B0%5D&amp;stakeholderIds=%5B0%5D&amp;sortOrder=%5B%5D&amp;sortChildren=false&amp;cff=%5B%5D&amp;expandedItems=%5B%224699-0%22%2C%224700-0%22%2C%224701-0%22%5D">بورد OKR</a></li>
 <li><a href="https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes">Release Notes</a></li>
 </ul></div>

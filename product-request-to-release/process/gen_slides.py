@@ -131,7 +131,7 @@ def links_para(keys, size=11, extra=None):
 
 
 TRACK_TAG = {"discovery": ("DISCOVERY · محصول", "#1E5AA8"), "delivery": ("DELIVERY · تیم توسعه", "#B23A48")}
-DEFAULT_TRACK = {1: "discovery", 2: "discovery", 3: "discovery", 4: "discovery", 5: "delivery", 6: "delivery"}
+DEFAULT_TRACK = {1: "discovery", 2: "discovery", 3: "discovery", 4: "delivery", 5: "delivery", 6: "delivery"}
 
 
 def header(page, num, title, sub=None, color=None, track=None):
@@ -201,22 +201,22 @@ def s_overview():
     s = new_slide()
     header(s, 0, "نمای کلی: شش مرحله", "درخواست از دو جهت وارد می‌شود و در بک‌لاگ رودمپ هر تیم به هم می‌رسد", color=NAVY)
     phases = [
-        (1, "ورودی‌ها", "Pro-Dev، Pro-Task، Discovery، بتل", "pro_dev"),
-        (2, "بررسی و Triage", "شفاف‌سازی، BRD، RICE و Kano", "pro_dev_guide"),
-        (3, "مسیر Pro-Task", "انجام مستقیم یا ورود به اسپرینت", "pro_task"),
-        (4, "رودمپ تا آمادگی", "Discovery، PRD، Figma، CPO", "roadmap_guide"),
-        (5, "اسپرینت تا Production", "توسعه، بازبینی، QA، استقرار", "scrum"),
-        (6, "پس از ریلیز", "Release Note، دمو، سنجش OKR", "release_notes"),
+        (1, "ورودی‌ها", "Pro-Dev، Pro-Task، Discovery، بتل", "pro_dev", C[1]),
+        (2, "بررسی و Triage", "شفاف‌سازی، BRD، RICE و Kano", "pro_dev_guide", C[2]),
+        (3, "رودمپ تا آمادگی", "Discovery، PRD، Figma، CPO", "roadmap_guide", C[4]),
+        (4, "Pro-Task: Unplanned", "مستقیم به تیم Delivery", "pro_task", C[3]),
+        (5, "اسپرینت تا Production", "توسعه، بازبینی، QA، استقرار", "scrum", C[5]),
+        (6, "پس از ریلیز", "Release Note، دمو، سنجش OKR", "release_notes", C[6]),
     ]
     w, gap, y = 102, 13.6, 110
-    for i, (num, t, d, k) in enumerate(phases):
+    for i, (num, t, d, k, pc) in enumerate(phases):
         x = 700 - (i + 1) * w - i * gap
-        box(s, x, y, w, 120, C[num], "ROUND_RECTANGLE")
+        box(s, x, y, w, 120, pc, "ROUND_RECTANGLE")
         text(s, x + 4, y + 8, w - 8, 108, [P(str(num).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")), 20, WHITE, True), P(t, 13, WHITE, True), P(d, 10, "#F1F1F1"), P("مستند ↗", 10, WHITE, False, L[k])], align="CENTER")
         if i < 5:
             text(s, x - gap, y + 45, gap, 30, [P("←", 12, MUTED)], align="CENTER", anchor="MIDDLE")
-    # track bars under the phase boxes: phases 1-4 discovery, 5-6 delivery (measure returns to discovery)
-    x_disc = 700 - 4 * w - 3 * gap
+    # track bars under the phase boxes: phases 1-3 discovery, 4-6 delivery (measure returns to discovery)
+    x_disc = 700 - 3 * w - 2 * gap
     b1 = box(s, x_disc, 236, 700 - x_disc, 20, "#E3ECF8", "ROUND_RECTANGLE")
     text(s, x_disc, 236, 700 - x_disc, 20, [P("DISCOVERY — محصول: ورودی تا Ready for Development", 10, C[1], True, L["collab"])], align="CENTER", anchor="MIDDLE", oid=b1)
     b2 = box(s, 20, 236, x_disc - 20 - gap, 20, "#F8E3E6", "ROUND_RECTANGLE")
@@ -229,20 +229,20 @@ def s_dualtrack():
     s = new_slide()
     header(s, 0, "ساختار Dual Track: Discovery و Delivery", "محصول Discovery را پیش می‌برد و تیم توسعه Delivery را؛ مرز دو Track ورود به بورد توسعه است", color=NAVY)
     card(s, 365, 98, 335, 185, C[1], "Discovery — تیم محصول", [
-        "از ورود درخواست: Pro-Dev، Pro-Task، Discovery و بتل",
+        "از ورود درخواست: Pro-Dev، Discovery و بتل",
         "Triage، اولویت‌بندی، Problem Discovery، Concept و UX",
         "PRD، طرح Figma، تأیید ذی‌نفع و CPO",
         "پایان: Ready for Development",
         "بعد از ریلیز: سنجش اثر با BRD/PRD و KR"], ["collab", "roadmap_guide"], size=12)
     card(s, 20, 98, 335, 185, C[5], "Delivery — تیم توسعه", [
-        "شروع: ورود به بورد تیم توسعه",
+        "شروع: ورود به بورد تیم توسعه؛ به‌علاوه کارهای Unplanned از Pro-Task",
         "Refinement، برآورد، Sprint Planning و Daily",
         "توسعه، Code Review، Product Review و QA",
         "استقرار و Production Test",
         "پایان: Release Note در Confluence و دمو"], ["collab", "scrum", "release_notes"], size=12)
     box(s, 20, 292, 680, 66, BG, "ROUND_RECTANGLE")
     text(s, 30, 296, 660, 58, [P("دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند. "
-                               "کارهای Pro-Task که توسعه لازم دارند از Sprint Planning وارد Delivery می‌شوند.", 12, INK)], anchor="MIDDLE")
+                               "کارهای Pro-Task، Unplanned هستند و مستقیم به تیم Delivery مربوط می‌روند؛ Discovery فقط در جریان قرار می‌گیرد.", 12, INK)], anchor="MIDDLE")
     footer_links(s, ["collab", "roadmap_guide", "scrum", "release_notes"])
 
 
@@ -250,7 +250,7 @@ def s_inputs():
     s = new_slide()
     header(s, 1, "ورودی‌ها: درخواست از کجا می‌آید؟")
     card(s, 365, 75, 335, 140, C[1], "Pro-Dev: درخواست رسمی توسعه", ["ذی‌نفع داخلی Product Request ثبت می‌کند و BRD پیوست می‌شود", "BRD: مسئله، چرایی الان، کاربر هدف، اثر، محدودیت، معیار موفقیت"], ["pro_dev", "brd"])
-    card(s, 20, 75, 335, 140, C[3], "Pro-Task: کار کوچک و پشتیبانی", ["کار دستی که هنوز خودکار نشده، تغییر سریع یا ظاهری", "باگ نیست؛ یا مستقیم انجام می‌شود یا وارد اسپرینت می‌شود"], ["pro_task"])
+    card(s, 20, 75, 335, 140, C[3], "Pro-Task: کار Unplanned", ["نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری که باید همان لحظه حل شود", "مستقیم به تیم Delivery مربوط؛ Discovery فقط مطلع می‌شود"], ["pro_task"])
     card(s, 365, 225, 335, 135, C[4], "Discovery، مشتری و رقبا", ["نیاز کشف‌شده از گفت‌وگو با مشتری و MPS", "تحلیل رقبا و فرضیه‌های محصول؛ مستقیم وارد Product Backlog"], ["discovery", "strategy_sheet"])
     card(s, 20, 225, 335, 135, C[2], "بتل و استراتژی سازمان", ["استراتژی کلان به مأموریت‌ها شکسته می‌شود؛ هر محصول سهمی دارد", "نماینده فروش، مارکتینگ و محصول با یک Battle Owner"], ["discovery", "okr"])
     footer_links(s, ["pro_dev", "pro_task", "brd", "discovery"])
@@ -287,16 +287,16 @@ def s_triage():
 
 def s_protask():
     s = new_slide()
-    header(s, 3, "مسیر Pro-Task", "کارهای کوچک، پشتیبانی و دستی — بخشی از آن‌ها وارد بورد اسکرام توسعه می‌شود")
-    chips(s, ["Backlog", "To Do", "In Progress", "Pending", "Done"], 100, C[3], links=[L["pro_task"]] * 5, size=11)
-    card(s, 365, 155, 335, 200, C[3], "انجام در خود Pro-Task", ["کار دستی، پیگیری مسئله، جلسه یا تغییر ظاهری", "بدون نیاز به توسعه؛ از Backlog تا Done روی همین بورد"], ["pro_task"], size=12)
-    card(s, 20, 155, 335, 200, C[5], "ورود به اسپرینت اسکرام", ["اگر کار به توسعه نیاز دارد، مستقیم وارد Sprint Planning می‌شود", "در اسپرینت کنار کارهای رودمپ اولویت می‌گیرد", "مسیر رودمپ و تأیید CPO را طی نمی‌کند"], ["scrum"], size=12)
+    header(s, 4, "Pro-Task: کارهای Unplanned", "نیاز لحظه‌ای ذی‌نفع یا مشکل مشتری که باید همان لحظه حل شود", color=C[3])
+    chips(s, ["ثبت در Pro-Task", "ورود مستقیم به بورد Delivery", "توسعه، QA و استقرار", "Done"], 100, C[3], links=[L["pro_task"], L["scrum"], L["scrum"], L["scrum"]], size=10)
+    card(s, 365, 155, 335, 200, C[3], "Delivery — مسئول پیشبرد", ["تیم Delivery مربوط کار را مستقیم و خارج از برنامه اسپرینت انجام می‌دهد", "از Triage، رودمپ و تأیید CPO عبور نمی‌کند", "کنار کارهای برنامه‌ریزی‌شده ظرفیت تیم را مصرف می‌کند"], ["pro_task", "scrum"], size=12)
+    card(s, 20, 155, 335, 200, C[1], "Discovery — فقط در جریان", ["تیم محصول از این موارد مطلع می‌شود", "تمرکزی روی پیشبرد آن‌ها ندارد", "الگوی تکراری Unplannedها می‌تواند ورودی Discovery بعدی شود"], ["collab"], size=12)
     footer_links(s, ["pro_task", "scrum"])
 
 
 def s_roadmap():
     s = new_slide()
-    header(s, 4, "رودمپ: از ایده تا Ready for Development", "بورد کانبان رودمپ هر تیم؛ ترتیب کارت‌ها از بالا به پایین یعنی اولویت")
+    header(s, 3, "رودمپ: از ایده تا Ready for Development", "بورد کانبان رودمپ هر تیم؛ ترتیب کارت‌ها از بالا به پایین یعنی اولویت", color=C[4])
     chips(s, ["Product Backlog", "Problem Discovery", "Concept & Ideation", "UX & Specification", "CPO Review", "Ready for Dev"], 100, C[4], size=9,
           links=[L["roadmap_guide"]] * 6)
     text(s, 20, 145, 680, 170, bullets([
@@ -312,7 +312,7 @@ def s_roadmap():
 
 def s_ready():
     s = new_slide()
-    header(s, 4, "CPO Review و شرایط Ready for Development")
+    header(s, 3, "CPO Review و شرایط Ready for Development", color=C[4])
     card(s, 365, 75, 335, 280, C[4], "شرایط خروج به توسعه", [
         "تأیید CPO", "آیتم‌های بک‌لاگ طبق INVEST", "لینک‌شدن طرح‌ها و وضعیت‌ها",
         "آماده‌بودن متریک‌ها و ابزار رصد", "لیست‌شدن وابستگی‌ها", "بازبینی Tech Lead در صورت نیاز",
@@ -333,7 +333,7 @@ def s_sprint():
     text(s, 20, 150, 680, 200, bullets([
         "Refinement: محصول و توسعه دامنه، وابستگی‌ها و معیار پذیرش را روی Jira روشن می‌کنند؛ QA از منظر تست مرور می‌کند",
         "برآورد پیش از Planning؛ در Planning آیتم با توجه به ظرفیت وارد اسپرینت می‌شود و مالک می‌گیرد",
-        "ورودی‌های Sprint Backlog: Storyهای اپیک‌های Ready for Development و کارهای Pro-Task که توسعه لازم دارند",
+        "ورودی‌های بورد توسعه: Storyهای اپیک‌های Ready for Development (برنامه‌ریزی‌شده) و کارهای Unplanned از Pro-Task (ورود مستقیم)",
         "تیم‌های کانبانی کارهای شکسته‌شده را در بورد کانبان اجرا پیگیری می‌کنند",
         "بازخورد دمو می‌تواند به بک‌لاگ بعدی برگردد",
     ], 13))
@@ -428,7 +428,7 @@ def s_resources():
 
 
 def build():
-    for f in [s_title, s_overview, s_dualtrack, s_inputs, s_prodev, s_triage, s_protask, s_roadmap, s_ready,
+    for f in [s_title, s_overview, s_dualtrack, s_inputs, s_prodev, s_triage, s_roadmap, s_ready, s_protask,
               s_sprint, s_dev, s_after, s_okr, s_handoff, s_sla, s_resources]:
         f()
     return R
