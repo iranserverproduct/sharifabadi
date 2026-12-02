@@ -130,10 +130,19 @@ def links_para(keys, size=11, extra=None):
     return [runs]
 
 
-def header(page, num, title, sub=None, color=None):
+TRACK_TAG = {"discovery": ("DISCOVERY · محصول", "#1E5AA8"), "delivery": ("DELIVERY · تیم توسعه", "#B23A48")}
+DEFAULT_TRACK = {1: "discovery", 2: "discovery", 3: "discovery", 4: "discovery", 5: "delivery", 6: "delivery"}
+
+
+def header(page, num, title, sub=None, color=None, track=None):
     color = color or C[num]
+    track = track or DEFAULT_TRACK.get(num)
     box(page, 0, 0, 720, 62, color)
-    text(page, 20, 8, 610, 46, [P(title, 22, WHITE, True)], anchor="MIDDLE")
+    text(page, 180 if track else 20, 8, 450 if track else 610, 46, [P(title, 22, WHITE, True)], anchor="MIDDLE")
+    if track:
+        lab, tc = TRACK_TAG[track]
+        b = box(page, 20, 18, 150, 26, WHITE, "ROUND_RECTANGLE")
+        text(page, 20, 18, 150, 26, [P(lab, 10, tc, True, L["collab"])], align="CENTER", anchor="MIDDLE", oid=b)
     if num:
         box(page, 650, 13, 50, 36, WHITE, "ROUND_RECTANGLE")
     if num:
@@ -206,8 +215,35 @@ def s_overview():
         text(s, x + 4, y + 8, w - 8, 108, [P(str(num).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")), 20, WHITE, True), P(t, 13, WHITE, True), P(d, 10, "#F1F1F1"), P("مستند ↗", 10, WHITE, False, L[k])], align="CENTER")
         if i < 5:
             text(s, x - gap, y + 45, gap, 30, [P("←", 12, MUTED)], align="CENTER", anchor="MIDDLE")
-    card(s, 370, 250, 330, 105, C[1], "بالا به پایین", ["Company Strategy ← Product Strategy", "بتل‌ها ← OKR فصل ← اپیک‌های رودمپ"], ["discovery", "okr"])
-    card(s, 20, 250, 330, 105, C[3], "پایین به بالا", ["درخواست ذی‌نفع داخلی در Pro-Dev و Pro-Task", "نیاز مشتری، MPS، تحلیل رقبا و Discovery"], ["pro_dev", "pro_task"])
+    # track bars under the phase boxes: phases 1-4 discovery, 5-6 delivery (measure returns to discovery)
+    x_disc = 700 - 4 * w - 3 * gap
+    b1 = box(s, x_disc, 236, 700 - x_disc, 20, "#E3ECF8", "ROUND_RECTANGLE")
+    text(s, x_disc, 236, 700 - x_disc, 20, [P("DISCOVERY — محصول: ورودی تا Ready for Development", 10, C[1], True, L["collab"])], align="CENTER", anchor="MIDDLE", oid=b1)
+    b2 = box(s, 20, 236, x_disc - 20 - gap, 20, "#F8E3E6", "ROUND_RECTANGLE")
+    text(s, 20, 236, x_disc - 20 - gap, 20, [P("DELIVERY — تیم توسعه", 10, C[5], True, L["collab"])], align="CENTER", anchor="MIDDLE", oid=b2)
+    card(s, 370, 266, 330, 95, C[1], "بالا به پایین", ["Company Strategy ← Product Strategy", "بتل‌ها ← OKR فصل ← اپیک‌های رودمپ"], ["discovery", "okr"])
+    card(s, 20, 266, 330, 95, C[3], "پایین به بالا", ["درخواست ذی‌نفع داخلی در Pro-Dev و Pro-Task", "نیاز مشتری، MPS، تحلیل رقبا و Discovery"], ["pro_dev", "pro_task"])
+
+
+def s_dualtrack():
+    s = new_slide()
+    header(s, 0, "ساختار Dual Track: Discovery و Delivery", "محصول Discovery را پیش می‌برد و تیم توسعه Delivery را؛ مرز دو Track ورود به بورد توسعه است", color=NAVY)
+    card(s, 365, 98, 335, 185, C[1], "Discovery — تیم محصول", [
+        "از ورود درخواست: Pro-Dev، Pro-Task، Discovery و بتل",
+        "Triage، اولویت‌بندی، Problem Discovery، Concept و UX",
+        "PRD، طرح Figma، تأیید ذی‌نفع و CPO",
+        "پایان: Ready for Development",
+        "بعد از ریلیز: سنجش اثر با BRD/PRD و KR"], ["collab", "roadmap_guide"], size=12)
+    card(s, 20, 98, 335, 185, C[5], "Delivery — تیم توسعه", [
+        "شروع: ورود به بورد تیم توسعه",
+        "Refinement، برآورد، Sprint Planning و Daily",
+        "توسعه، Code Review، Product Review و QA",
+        "استقرار و Production Test",
+        "پایان: Release Note در Confluence و دمو"], ["collab", "scrum", "release_notes"], size=12)
+    box(s, 20, 292, 680, 66, BG, "ROUND_RECTANGLE")
+    text(s, 30, 296, 660, 58, [P("دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند. "
+                               "کارهای Pro-Task که توسعه لازم دارند از Sprint Planning وارد Delivery می‌شوند.", 12, INK)], anchor="MIDDLE")
+    footer_links(s, ["collab", "roadmap_guide", "scrum", "release_notes"])
 
 
 def s_inputs():
@@ -332,7 +368,7 @@ def s_after():
 
 def s_okr():
     s = new_slide()
-    header(s, 6, "OKR: جهت‌دهی و سنجش اثر")
+    header(s, 6, "OKR: جهت‌دهی و سنجش اثر", track="discovery")
     card(s, 365, 75, 335, 200, C[1], "اول فصل: جهت‌دهی", ["Company Strategy ← Product Strategy ← بتل", "هر محصول سهم خود را برمی‌دارد و به Objective و KR تبدیل می‌کند", "اپیک‌های Now رودمپ برای رسیدن به همین KRها چیده می‌شوند"], ["okr", "strategy_sheet"], size=12)
     card(s, 20, 75, 335, 200, C[6], "بعد از ریلیز: سنجش", ["KR خروجی: تحویل قابلیت ثبت می‌شود", "KR نتیجه: تغییر شاخص سنجیده می‌شود", "تحویل کار لزوماً به معنای رسیدن به هدف نیست"], ["okr"], size=12)
     box(s, 20, 290, 680, 66, BG, "ROUND_RECTANGLE")
@@ -392,7 +428,7 @@ def s_resources():
 
 
 def build():
-    for f in [s_title, s_overview, s_inputs, s_prodev, s_triage, s_protask, s_roadmap, s_ready,
+    for f in [s_title, s_overview, s_dualtrack, s_inputs, s_prodev, s_triage, s_protask, s_roadmap, s_ready,
               s_sprint, s_dev, s_after, s_okr, s_handoff, s_sla, s_resources]:
         f()
     return R

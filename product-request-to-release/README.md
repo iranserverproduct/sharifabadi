@@ -5,7 +5,11 @@
 - [متن گفتار ویدیو با زمان‌بندی](transcript.md)
 - [فریم‌های منتخب و زمان هر تصویر](frames.md)
 - [BPMN و فلو این فرایند](process/flow.md) · [فایل BPMN](process/request-to-release.bpmn) · [تصویر BPMN](process/request-to-release.png)
-- [ارائه گوگل اسلاید](https://docs.google.com/presentation/d/1ZeZjIadOcYarmiDM1mvC0kT8WAgkZuKdQyDNMAmhfzs/edit)
+- [ارائه گوگل اسلاید](https://docs.google.com/presentation/d/1Wi7g1XoYhd2uUsg25_Pxx6HIyzslL44ha0ui9K1ipv4/edit)
+
+## ساختار Dual Track
+
+تیم محصول و توسعه با ساختار Dual Track کار می‌کنند ([ساختار و شیوه همکاری توسعه محصول](https://doc.greenweb.ir/spaces/pro/pages/361038544/)). **Discovery** مسئولیت محصول است و از ورود درخواست تا Ready for Development را پوشش می‌دهد (بخش‌های ۱ تا ۳ این سند). **Delivery** مسئولیت تیم توسعه است و از ورود کار به بورد تیم توسعه، یعنی Refinement و Planning، تا Release Note ادامه دارد (بخش‌های ۴ و ۵). سنجش اثر بعد از ریلیز (بخش ۶) دوباره کار محصول است و ورودی Discovery بعدی می‌شود.
 
 ## ۱. درخواست وارد می‌شود
 

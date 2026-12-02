@@ -5,7 +5,7 @@
 """
 import pathlib
 from xml.sax.saxutils import escape as e
-from model import N, L, LINK_TITLES, SLA, LANES
+from model import N, L, LINK_TITLES, SLA, LANES, TRACK_FA
 from gen_flow import PHASES, label
 
 lane_name = {lid: name for lid, name, _ in LANES}
@@ -20,6 +20,17 @@ def build():
     h = ['<div dir="rtl" style="text-align: right;">']
     h.append("<p>این صفحه مسیر یک درخواست را از ثبت در Pro-Dev یا Pro-Task تا ریلیز، اعلام در Release Notes، دمو و سنجش اثر در OKR نشان می‌دهد. "
              "کنار هر گام لینک مستند مربوط آمده است.</p>")
+    h.append("<h2>ساختار Dual Track</h2>")
+    h.append(f"<p>تیم محصول و توسعه با ساختار Dual Track کار می‌کنند ({a('collab')}).</p>")
+    h.append("<table><tbody><tr><th>Track</th><th>مالک</th><th>از کجا تا کجا</th><th>خروجی</th></tr>"
+             "<tr><td><strong>Discovery</strong></td><td>تیم محصول</td><td>از ورود درخواست (Pro-Dev، Pro-Task، Discovery، بتل) تا Ready for Development</td>"
+             "<td>مسئله اعتبارسنجی‌شده، اولویت، PRD، طرح Figma و تأیید CPO</td></tr>"
+             "<tr><td><strong>Delivery</strong></td><td>تیم توسعه</td><td>از ورود به بورد تیم توسعه (Refinement، Planning، اسپرینت، QA، استقرار) تا Release Note</td>"
+             "<td>قابلیت منتشرشده روی Production و اعلام‌شده در Release Notes</td></tr></tbody></table>")
+    h.append("<ul><li><strong>مرز دو Track:</strong> کارت Ready for Development و ورود به جلسه Refinement. هر گام قبل از ورود به بورد توسعه Discovery است.</li>"
+             "<li><strong>Pro-Task:</strong> تصمیم مسیر در Discovery گرفته می‌شود؛ کاری که توسعه لازم دارد از Sprint Planning وارد Delivery می‌شود.</li>"
+             "<li><strong>بعد از Release Note:</strong> سنجش اثر با معیار BRD/PRD و KR دوباره کار محصول است و ورودی Discovery بعدی می‌شود.</li>"
+             "<li>دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند.</li></ul>")
     h.append("<h2>قواعد</h2><ul>")
     h.append(f"<li><strong>SLA:</strong> کمترین مقدار ذکرشده در منابع: در انتظار بررسی {SLA['review']}، شفاف‌سازی {SLA['clarify']}، "
              f"Triage {SLA['triage']}، آماده‌سازی PRD {SLA['prd']}، تأیید PRD {SLA['prd_approve']}.</li>")
@@ -30,8 +41,8 @@ def build():
     h.append('<p><ac:image ac:width="900"><ri:attachment ri:filename="flowchart.png" /></ac:image></p>')
     h.append('<p>BPMN کامل: <ac:image ac:width="900"><ri:attachment ri:filename="request-to-release.png" /></ac:image></p>')
     h.append("<h2>گام‌ها و مستندات</h2>")
-    for title, ids in PHASES:
-        h.append(f"<h3>{e(title)}</h3>")
+    for title, ids, track in PHASES:
+        h.append(f"<h3>{e(title)} — {e(TRACK_FA[track])}</h3>")
         h.append("<table><tbody><tr><th>گام</th><th>نقش</th><th>SLA</th><th>مستند</th></tr>")
         for i in ids:
             n = by_id[i]

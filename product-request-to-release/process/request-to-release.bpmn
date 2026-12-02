@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_RequestToRelease" targetNamespace="https://iranserver.com/bpmn/product">
+  <bpmn:category id="Cat_Track">
+    <bpmn:categoryValue id="CV_Grp_Discovery" value="DISCOVERY — محصول" />
+    <bpmn:categoryValue id="CV_Grp_Delivery" value="DELIVERY — تیم توسعه" />
+    <bpmn:categoryValue id="CV_Grp_Learn" value="DISCOVERY — سنجش اثر" />
+  </bpmn:category>
   <bpmn:collaboration id="Collab_1">
     <bpmn:participant id="Pool_Product" name="ایران‌سرور — مسیر درخواست محصول تا ریلیز" processRef="Process_RequestToRelease" />
+    <bpmn:group id="Grp_Discovery" categoryValueRef="CV_Grp_Discovery" />
+    <bpmn:group id="Grp_Delivery" categoryValueRef="CV_Grp_Delivery" />
+    <bpmn:group id="Grp_Learn" categoryValueRef="CV_Grp_Learn" />
   </bpmn:collaboration>
   <bpmn:process id="Process_RequestToRelease" name="Product Request to Release" isExecutable="false">
     <bpmn:documentation>منبع: product-request-to-release/README.md و ویدیوی ۲ دسامبر ۲۰۲۶. SLAها کمترین مقدار ذکرشده در منابع‌اند. راهنماها: https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines</bpmn:documentation>
@@ -76,13 +84,15 @@
       <bpmn:outgoing>Flow_01</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:serviceTask id="T_Strategy" name="استراتژی محصول و مأموریت بتل">
-      <bpmn:documentation>سند Product Discovery: https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+سند Product Discovery: https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing
 شیت استراتژی سرور: https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing</bpmn:documentation>
       <bpmn:incoming>Flow_01</bpmn:incoming>
       <bpmn:outgoing>Flow_02</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:serviceTask id="T_OKR" name="تعیین OKR فصل">
-      <bpmn:documentation>بورد OKR: https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;groupIds=%5B22%5D</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد OKR: https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;groupIds=%5B22%5D</bpmn:documentation>
       <bpmn:incoming>Flow_02</bpmn:incoming>
       <bpmn:outgoing>Flow_03</bpmn:outgoing>
     </bpmn:serviceTask>
@@ -94,7 +104,8 @@
       <bpmn:outgoing>Flow_05</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:userTask id="T_ProDev" name="ثبت Product Request در Pro-Dev + پیوست BRD">
-      <bpmn:documentation>بورد Pro-Dev: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد Pro-Dev: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160
 تحلیل فرایند BRD: https://doc.greenweb.ir/spaces/pro/pages/278661365/</bpmn:documentation>
       <bpmn:incoming>Flow_05</bpmn:incoming>
       <bpmn:outgoing>Flow_06</bpmn:outgoing>
@@ -103,25 +114,29 @@
       <bpmn:outgoing>Flow_07</bpmn:outgoing>
     </bpmn:startEvent>
     <bpmn:userTask id="T_ProTask" name="ثبت تسک در Pro-Task">
-      <bpmn:documentation>بورد Pro-Task: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد Pro-Task: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161</bpmn:documentation>
       <bpmn:incoming>Flow_07</bpmn:incoming>
       <bpmn:outgoing>Flow_08</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Review" name="در انتظار بررسی: کنترل محصول، Assignee و Component — SLA ۲ روز">
-      <bpmn:documentation>SLA: حداکثر ۲ روز
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+SLA: حداکثر ۲ روز
 راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
       <bpmn:incoming>Flow_06</bpmn:incoming>
       <bpmn:outgoing>Flow_12</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Clarify" name="شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز">
-      <bpmn:documentation>SLA: حداکثر ۱۰ روز
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+SLA: حداکثر ۱۰ روز
 راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
       <bpmn:incoming>Flow_12</bpmn:incoming>
       <bpmn:incoming>Flow_16</bpmn:incoming>
       <bpmn:outgoing>Flow_13</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Triage" name="Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری">
-      <bpmn:documentation>SLA: پاسخ اولیه حداکثر ۷ روز کاری
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+SLA: پاسخ اولیه حداکثر ۷ روز کاری
 سند Product Discovery: https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing
 شیت استراتژی سرور: https://docs.google.com/spreadsheets/d/16SqbvyrkIKHTOpUNkk4y7AXzwf38-tkoV9zW1NnVR0U/edit?usp=sharing</bpmn:documentation>
       <bpmn:incoming>Flow_13</bpmn:incoming>
@@ -129,6 +144,7 @@
       <bpmn:outgoing>Flow_14</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="G_Decision" name="تصمیم Triage">
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
       <bpmn:incoming>Flow_14</bpmn:incoming>
       <bpmn:outgoing>Flow_15</bpmn:outgoing>
       <bpmn:outgoing>Flow_16</bpmn:outgoing>
@@ -137,12 +153,14 @@
       <bpmn:outgoing>Flow_21</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="T_Split" name="تقسیم درخواست">
-      <bpmn:documentation>راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
       <bpmn:incoming>Flow_17</bpmn:incoming>
       <bpmn:outgoing>Flow_18</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Reject" name="لغو و ثبت دلیل در کامنت">
-      <bpmn:documentation>راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
       <bpmn:incoming>Flow_19</bpmn:incoming>
       <bpmn:outgoing>Flow_20</bpmn:outgoing>
     </bpmn:userTask>
@@ -150,7 +168,8 @@
       <bpmn:incoming>Flow_20</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:userTask id="T_Future" name="انتقال به «توسعه در آینده»">
-      <bpmn:documentation>راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
       <bpmn:incoming>Flow_21</bpmn:incoming>
       <bpmn:outgoing>Flow_22</bpmn:outgoing>
     </bpmn:userTask>
@@ -158,12 +177,14 @@
       <bpmn:incoming>Flow_22</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:exclusiveGateway id="G_TaskType" name="نیاز به توسعه در اسپرینت؟">
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
       <bpmn:incoming>Flow_08</bpmn:incoming>
       <bpmn:outgoing>Flow_09</bpmn:outgoing>
       <bpmn:outgoing>Flow_11</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="T_TaskDo" name="انجام در Pro-Task تا Done">
-      <bpmn:documentation>بورد Pro-Task: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد Pro-Task: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161</bpmn:documentation>
       <bpmn:incoming>Flow_09</bpmn:incoming>
       <bpmn:outgoing>Flow_10</bpmn:outgoing>
     </bpmn:userTask>
@@ -171,7 +192,8 @@
       <bpmn:incoming>Flow_10</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:userTask id="T_Backlog" name="Product Backlog رودمپ: ثبت اپیک و اولویت">
-      <bpmn:documentation>رودمپ Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+رودمپ Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=393
 راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/</bpmn:documentation>
       <bpmn:incoming>Flow_03</bpmn:incoming>
       <bpmn:incoming>Flow_04</bpmn:incoming>
@@ -179,19 +201,22 @@
       <bpmn:outgoing>Flow_23</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Problem" name="Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD">
-      <bpmn:documentation>SLA: حداقل ۴ روز (۴ تا ۶ روز بسته به حجم)
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+SLA: حداقل ۴ روز (۴ تا ۶ روز بسته به حجم)
 راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/
 سند Product Discovery: https://docs.google.com/document/d/1HBMb3POmQnpb2oRwlSAHup-SbKQlu1lsu-ELrtejWNk/edit?usp=sharing</bpmn:documentation>
       <bpmn:incoming>Flow_23</bpmn:incoming>
       <bpmn:outgoing>Flow_24</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="G_Value" name="ارزش توسعه دارد؟">
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
       <bpmn:incoming>Flow_24</bpmn:incoming>
       <bpmn:outgoing>Flow_25</bpmn:outgoing>
       <bpmn:outgoing>Flow_26</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="T_Discard" name="Needs More Data / Discarded">
-      <bpmn:documentation>راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/</bpmn:documentation>
       <bpmn:incoming>Flow_26</bpmn:incoming>
       <bpmn:outgoing>Flow_27</bpmn:outgoing>
     </bpmn:userTask>
@@ -199,106 +224,125 @@
       <bpmn:incoming>Flow_27</bpmn:incoming>
     </bpmn:endEvent>
     <bpmn:userTask id="T_Concept" name="Concept &amp; Ideation: راهکار و وایرفریم">
-      <bpmn:documentation>راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/</bpmn:documentation>
       <bpmn:incoming>Flow_25</bpmn:incoming>
       <bpmn:incoming>Flow_33</bpmn:incoming>
       <bpmn:outgoing>Flow_28</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_UX" name="UX &amp; Specification: Figma و تکمیل PRD — حداقل ۴ روز">
-      <bpmn:documentation>راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/
-ساختار همکاری: https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/
+ساختار همکاری و Dual Track: https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
       <bpmn:incoming>Flow_28</bpmn:incoming>
       <bpmn:outgoing>Flow_29</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_StakeApprove" name="تأیید PRD توسط ذی‌نفع — SLA ۲ روز">
-      <bpmn:documentation>SLA: حداکثر ۲ روز
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+SLA: حداکثر ۲ روز
 راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
       <bpmn:incoming>Flow_29</bpmn:incoming>
       <bpmn:outgoing>Flow_30</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_CPO" name="CPO Review &amp; Approval">
-      <bpmn:documentation>راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/</bpmn:documentation>
       <bpmn:incoming>Flow_30</bpmn:incoming>
       <bpmn:outgoing>Flow_31</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="G_CPO" name="تأیید CPO؟">
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
       <bpmn:incoming>Flow_31</bpmn:incoming>
       <bpmn:outgoing>Flow_32</bpmn:outgoing>
       <bpmn:outgoing>Flow_33</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="T_Ready" name="Ready for Development: INVEST، وابستگی، متریک">
-      <bpmn:documentation>راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/</bpmn:documentation>
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+راهنمای رودمپ: https://doc.greenweb.ir/spaces/pro/pages/361040864/</bpmn:documentation>
       <bpmn:incoming>Flow_32</bpmn:incoming>
       <bpmn:outgoing>Flow_34</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Refine" name="Refinement: شکستن اپیک به Story، معیار پذیرش، برآورد">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355
-ساختار همکاری: https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355
+ساختار همکاری و Dual Track: https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
       <bpmn:incoming>Flow_34</bpmn:incoming>
       <bpmn:outgoing>Flow_35</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Planning" name="Sprint Planning: ورود به Sprint Backlog و تعیین مالک">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
       <bpmn:incoming>Flow_11</bpmn:incoming>
       <bpmn:incoming>Flow_35</bpmn:incoming>
       <bpmn:outgoing>Flow_36</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Develop" name="Dev in Progress">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
       <bpmn:incoming>Flow_36</bpmn:incoming>
       <bpmn:outgoing>Flow_37</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_CodeReview" name="Code Review">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355
 Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines</bpmn:documentation>
       <bpmn:incoming>Flow_37</bpmn:incoming>
       <bpmn:outgoing>Flow_38</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_PDReview" name="Product / Design Review">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
       <bpmn:incoming>Flow_38</bpmn:incoming>
       <bpmn:outgoing>Flow_39</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_QA" name="Ready for QA / QA in Progress — TestFLO">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355
 Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines</bpmn:documentation>
       <bpmn:incoming>Flow_39</bpmn:incoming>
       <bpmn:incoming>Flow_42</bpmn:incoming>
       <bpmn:outgoing>Flow_40</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="G_Bug" name="باگ دارد؟">
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
       <bpmn:incoming>Flow_40</bpmn:incoming>
       <bpmn:outgoing>Flow_41</bpmn:outgoing>
       <bpmn:outgoing>Flow_43</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="T_Fix" name="Waiting For Fix: رفع باگ">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
       <bpmn:incoming>Flow_41</bpmn:incoming>
       <bpmn:outgoing>Flow_42</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_ReadyRel" name="Ready To Release On Production">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
       <bpmn:incoming>Flow_43</bpmn:incoming>
       <bpmn:outgoing>Flow_44</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:serviceTask id="T_Deploy" name="استقرار روی Production با GitLab CI و ArgoCD">
-      <bpmn:documentation>Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines</bpmn:documentation>
       <bpmn:incoming>Flow_44</bpmn:incoming>
       <bpmn:incoming>Flow_48</bpmn:incoming>
       <bpmn:outgoing>Flow_45</bpmn:outgoing>
     </bpmn:serviceTask>
     <bpmn:userTask id="T_ProdTest" name="Production Test in Progress">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
       <bpmn:incoming>Flow_45</bpmn:incoming>
       <bpmn:outgoing>Flow_46</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:exclusiveGateway id="G_ProdIssue" name="مشکل در Production؟">
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/</bpmn:documentation>
       <bpmn:incoming>Flow_46</bpmn:incoming>
       <bpmn:outgoing>Flow_47</bpmn:outgoing>
       <bpmn:outgoing>Flow_49</bpmn:outgoing>
     </bpmn:exclusiveGateway>
     <bpmn:userTask id="T_ProdFix" name="We Have Issue on Production: رفع">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
       <bpmn:incoming>Flow_47</bpmn:incoming>
       <bpmn:outgoing>Flow_48</bpmn:outgoing>
     </bpmn:userTask>
@@ -309,17 +353,20 @@ Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/P
       <bpmn:outgoing>Flow_52</bpmn:outgoing>
     </bpmn:parallelGateway>
     <bpmn:userTask id="T_ReleaseNote" name="انتشار Release Note در Confluence">
-      <bpmn:documentation>Release Notes: https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+Release Notes: https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes</bpmn:documentation>
       <bpmn:incoming>Flow_50</bpmn:incoming>
       <bpmn:outgoing>Flow_53</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Demo" name="دمو برای ذی‌نفعان در Sprint Review">
-      <bpmn:documentation>بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد اسکرام Cloud: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355</bpmn:documentation>
       <bpmn:incoming>Flow_51</bpmn:incoming>
       <bpmn:outgoing>Flow_54</bpmn:outgoing>
     </bpmn:userTask>
     <bpmn:userTask id="T_Docs" name="مستندسازی، اطلاع‌رسانی و آموزش">
-      <bpmn:documentation>Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines
+      <bpmn:documentation>Track: Delivery (تیم توسعه) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines
 راهنمای Pro-Dev: https://doc.greenweb.ir/spaces/pro/pages/289046900/</bpmn:documentation>
       <bpmn:incoming>Flow_52</bpmn:incoming>
       <bpmn:outgoing>Flow_55</bpmn:outgoing>
@@ -331,7 +378,8 @@ Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/P
       <bpmn:outgoing>Flow_56</bpmn:outgoing>
     </bpmn:parallelGateway>
     <bpmn:userTask id="T_Measure" name="سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست">
-      <bpmn:documentation>بورد OKR: https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;groupIds=%5B22%5D
+      <bpmn:documentation>Track: Discovery (محصول) — https://doc.greenweb.ir/spaces/pro/pages/361038544/
+بورد OKR: https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&amp;groupIds=%5B22%5D
 بورد Pro-Dev: https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160</bpmn:documentation>
       <bpmn:incoming>Flow_56</bpmn:incoming>
       <bpmn:outgoing>Flow_57</bpmn:outgoing>
@@ -401,124 +449,127 @@ Processes &amp; Guidelines: https://doc.greenweb.ir/spaces/pro/pages/331417838/P
   </bpmn:process>
   <bpmndi:BPMNDiagram id="Diagram_1">
     <bpmndi:BPMNPlane id="Plane_1" bpmnElement="Collab_1">
-      <bpmndi:BPMNShape id="Pool_Product_di" bpmnElement="Pool_Product" isHorizontal="true"><dc:Bounds x="160" y="80" width="5690" height="1560" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Strategy_di" bpmnElement="Lane_Strategy" isHorizontal="true"><dc:Bounds x="190" y="80" width="5660" height="260" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Stakeholder_di" bpmnElement="Lane_Stakeholder" isHorizontal="true"><dc:Bounds x="190" y="340" width="5660" height="260" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_PM_di" bpmnElement="Lane_PM" isHorizontal="true"><dc:Bounds x="190" y="600" width="5660" height="390" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_CPO_di" bpmnElement="Lane_CPO" isHorizontal="true"><dc:Bounds x="190" y="990" width="5660" height="130" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Dev_di" bpmnElement="Lane_Dev" isHorizontal="true"><dc:Bounds x="190" y="1120" width="5660" height="260" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_QA_di" bpmnElement="Lane_QA" isHorizontal="true"><dc:Bounds x="190" y="1380" width="5660" height="130" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="Lane_Ops_di" bpmnElement="Lane_Ops" isHorizontal="true"><dc:Bounds x="190" y="1510" width="5660" height="130" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_Quarter_di" bpmnElement="S_Quarter"><dc:Bounds x="277" y="127" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="240" y="167" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Strategy_di" bpmnElement="T_Strategy"><dc:Bounds x="410" y="103" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_OKR_di" bpmnElement="T_OKR"><dc:Bounds x="590" y="103" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_Insight_di" bpmnElement="S_Insight"><dc:Bounds x="1177" y="257" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1140" y="297" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_DevNeed_di" bpmnElement="S_DevNeed"><dc:Bounds x="277" y="387" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="240" y="427" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_ProDev_di" bpmnElement="T_ProDev"><dc:Bounds x="410" y="363" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="S_TaskNeed_di" bpmnElement="S_TaskNeed"><dc:Bounds x="277" y="517" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="240" y="557" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_ProTask_di" bpmnElement="T_ProTask"><dc:Bounds x="410" y="493" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Review_di" bpmnElement="T_Review"><dc:Bounds x="590" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Clarify_di" bpmnElement="T_Clarify"><dc:Bounds x="770" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Triage_di" bpmnElement="T_Triage"><dc:Bounds x="950" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G_Decision_di" bpmnElement="G_Decision" isMarkerVisible="true"><dc:Bounds x="1170" y="640" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1213" y="688" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Split_di" bpmnElement="T_Split"><dc:Bounds x="950" y="753" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Reject_di" bpmnElement="T_Reject"><dc:Bounds x="1310" y="753" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="E_Rejected_di" bpmnElement="E_Rejected"><dc:Bounds x="1537" y="777" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1500" y="817" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Future_di" bpmnElement="T_Future"><dc:Bounds x="1130" y="883" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="E_Future_di" bpmnElement="E_Future"><dc:Bounds x="1357" y="907" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1320" y="947" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G_TaskType_di" bpmnElement="G_TaskType" isMarkerVisible="true"><dc:Bounds x="630" y="900" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="600" y="868" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_TaskDo_di" bpmnElement="T_TaskDo"><dc:Bounds x="770" y="883" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="E_TaskDone_di" bpmnElement="E_TaskDone"><dc:Bounds x="997" y="907" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="960" y="947" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Backlog_di" bpmnElement="T_Backlog"><dc:Bounds x="1310" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Problem_di" bpmnElement="T_Problem"><dc:Bounds x="1490" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G_Value_di" bpmnElement="G_Value" isMarkerVisible="true"><dc:Bounds x="1710" y="640" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1680" y="608" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Discard_di" bpmnElement="T_Discard"><dc:Bounds x="1670" y="753" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="E_Discarded_di" bpmnElement="E_Discarded"><dc:Bounds x="1897" y="777" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1860" y="817" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Concept_di" bpmnElement="T_Concept"><dc:Bounds x="1850" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_UX_di" bpmnElement="T_UX"><dc:Bounds x="2030" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_StakeApprove_di" bpmnElement="T_StakeApprove"><dc:Bounds x="2210" y="363" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_CPO_di" bpmnElement="T_CPO"><dc:Bounds x="2390" y="1013" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G_CPO_di" bpmnElement="G_CPO" isMarkerVisible="true"><dc:Bounds x="2610" y="1030" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2580" y="998" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Ready_di" bpmnElement="T_Ready"><dc:Bounds x="2750" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Refine_di" bpmnElement="T_Refine"><dc:Bounds x="2930" y="1143" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Planning_di" bpmnElement="T_Planning"><dc:Bounds x="3110" y="1143" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Develop_di" bpmnElement="T_Develop"><dc:Bounds x="3290" y="1143" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_CodeReview_di" bpmnElement="T_CodeReview"><dc:Bounds x="3470" y="1143" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_PDReview_di" bpmnElement="T_PDReview"><dc:Bounds x="3650" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_QA_di" bpmnElement="T_QA"><dc:Bounds x="3830" y="1403" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G_Bug_di" bpmnElement="G_Bug" isMarkerVisible="true"><dc:Bounds x="4050" y="1420" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="4020" y="1474" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Fix_di" bpmnElement="T_Fix"><dc:Bounds x="4010" y="1273" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_ReadyRel_di" bpmnElement="T_ReadyRel"><dc:Bounds x="4190" y="1533" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Deploy_di" bpmnElement="T_Deploy"><dc:Bounds x="4370" y="1533" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_ProdTest_di" bpmnElement="T_ProdTest"><dc:Bounds x="4550" y="1403" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G_ProdIssue_di" bpmnElement="G_ProdIssue" isMarkerVisible="true"><dc:Bounds x="4770" y="1420" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="4740" y="1474" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_ProdFix_di" bpmnElement="T_ProdFix"><dc:Bounds x="4730" y="1273" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G_Split_di" bpmnElement="G_Split"><dc:Bounds x="4950" y="770" width="50" height="50" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_ReleaseNote_di" bpmnElement="T_ReleaseNote"><dc:Bounds x="5090" y="623" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Demo_di" bpmnElement="T_Demo"><dc:Bounds x="5090" y="753" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Docs_di" bpmnElement="T_Docs"><dc:Bounds x="5090" y="883" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="G_Join_di" bpmnElement="G_Join"><dc:Bounds x="5310" y="770" width="50" height="50" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="T_Measure_di" bpmnElement="T_Measure"><dc:Bounds x="5450" y="753" width="130" height="84" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNShape id="E_Done_di" bpmnElement="E_Done"><dc:Bounds x="5677" y="777" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="5640" y="817" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Flow_01_di" bpmnElement="Flow_01"><di:waypoint x="313" y="145" /><di:waypoint x="410" y="145" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_02_di" bpmnElement="Flow_02"><di:waypoint x="540" y="145" /><di:waypoint x="590" y="145" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_03_di" bpmnElement="Flow_03"><di:waypoint x="720" y="145" /><di:waypoint x="1375" y="145" /><di:waypoint x="1375" y="623" /><bpmndi:BPMNLabel><dc:Bounds x="1018" y="127" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_04_di" bpmnElement="Flow_04"><di:waypoint x="1213" y="275" /><di:waypoint x="1405" y="275" /><di:waypoint x="1405" y="623" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_05_di" bpmnElement="Flow_05"><di:waypoint x="313" y="405" /><di:waypoint x="410" y="405" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_06_di" bpmnElement="Flow_06"><di:waypoint x="540" y="405" /><di:waypoint x="565" y="405" /><di:waypoint x="565" y="665" /><di:waypoint x="590" y="665" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_07_di" bpmnElement="Flow_07"><di:waypoint x="313" y="535" /><di:waypoint x="410" y="535" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_08_di" bpmnElement="Flow_08"><di:waypoint x="540" y="535" /><di:waypoint x="585" y="535" /><di:waypoint x="585" y="925" /><di:waypoint x="630" y="925" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_09_di" bpmnElement="Flow_09"><di:waypoint x="680" y="925" /><di:waypoint x="770" y="925" /><bpmndi:BPMNLabel><dc:Bounds x="695" y="907" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="900" y="925" /><di:waypoint x="997" y="925" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="655" y="950" /><di:waypoint x="655" y="1362" /><di:waypoint x="3175" y="1362" /><di:waypoint x="3175" y="1227" /><bpmndi:BPMNLabel><dc:Bounds x="661" y="1149" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="720" y="665" /><di:waypoint x="770" y="665" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="900" y="665" /><di:waypoint x="950" y="665" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14"><di:waypoint x="1080" y="665" /><di:waypoint x="1170" y="665" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15"><di:waypoint x="1220" y="665" /><di:waypoint x="1310" y="665" /><bpmndi:BPMNLabel><dc:Bounds x="1235" y="647" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16"><di:waypoint x="1195" y="640" /><di:waypoint x="1195" y="612" /><di:waypoint x="835" y="612" /><di:waypoint x="835" y="623" /><bpmndi:BPMNLabel><dc:Bounds x="1201" y="619" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17"><di:waypoint x="1195" y="690" /><di:waypoint x="1195" y="795" /><di:waypoint x="1080" y="795" /><bpmndi:BPMNLabel><dc:Bounds x="1108" y="777" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18"><di:waypoint x="1015" y="753" /><di:waypoint x="1015" y="707" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19"><di:waypoint x="1195" y="690" /><di:waypoint x="1195" y="795" /><di:waypoint x="1310" y="795" /><bpmndi:BPMNLabel><dc:Bounds x="1222" y="777" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20"><di:waypoint x="1440" y="795" /><di:waypoint x="1537" y="795" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_21_di" bpmnElement="Flow_21"><di:waypoint x="1195" y="690" /><di:waypoint x="1195" y="883" /><bpmndi:BPMNLabel><dc:Bounds x="1201" y="853" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_22_di" bpmnElement="Flow_22"><di:waypoint x="1260" y="925" /><di:waypoint x="1357" y="925" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_23_di" bpmnElement="Flow_23"><di:waypoint x="1440" y="665" /><di:waypoint x="1490" y="665" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_24_di" bpmnElement="Flow_24"><di:waypoint x="1620" y="665" /><di:waypoint x="1710" y="665" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_25_di" bpmnElement="Flow_25"><di:waypoint x="1760" y="665" /><di:waypoint x="1850" y="665" /><bpmndi:BPMNLabel><dc:Bounds x="1775" y="647" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_26_di" bpmnElement="Flow_26"><di:waypoint x="1735" y="690" /><di:waypoint x="1735" y="753" /><bpmndi:BPMNLabel><dc:Bounds x="1741" y="714" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_27_di" bpmnElement="Flow_27"><di:waypoint x="1800" y="795" /><di:waypoint x="1897" y="795" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_28_di" bpmnElement="Flow_28"><di:waypoint x="1980" y="665" /><di:waypoint x="2030" y="665" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_29_di" bpmnElement="Flow_29"><di:waypoint x="2160" y="665" /><di:waypoint x="2275" y="665" /><di:waypoint x="2275" y="447" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_30_di" bpmnElement="Flow_30"><di:waypoint x="2340" y="405" /><di:waypoint x="2455" y="405" /><di:waypoint x="2455" y="1013" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_31_di" bpmnElement="Flow_31"><di:waypoint x="2520" y="1055" /><di:waypoint x="2610" y="1055" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_32_di" bpmnElement="Flow_32"><di:waypoint x="2660" y="1055" /><di:waypoint x="2815" y="1055" /><di:waypoint x="2815" y="707" /><bpmndi:BPMNLabel><dc:Bounds x="2708" y="1037" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_33_di" bpmnElement="Flow_33"><di:waypoint x="2635" y="1080" /><di:waypoint x="2635" y="1110" /><di:waypoint x="1945" y="1110" /><di:waypoint x="1945" y="707" /><bpmndi:BPMNLabel><dc:Bounds x="2641" y="1088" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_34_di" bpmnElement="Flow_34"><di:waypoint x="2880" y="665" /><di:waypoint x="2995" y="665" /><di:waypoint x="2995" y="1143" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_35_di" bpmnElement="Flow_35"><di:waypoint x="3060" y="1185" /><di:waypoint x="3110" y="1185" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_36_di" bpmnElement="Flow_36"><di:waypoint x="3240" y="1185" /><di:waypoint x="3290" y="1185" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_37_di" bpmnElement="Flow_37"><di:waypoint x="3420" y="1185" /><di:waypoint x="3470" y="1185" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_38_di" bpmnElement="Flow_38"><di:waypoint x="3600" y="1185" /><di:waypoint x="3715" y="1185" /><di:waypoint x="3715" y="707" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_39_di" bpmnElement="Flow_39"><di:waypoint x="3780" y="665" /><di:waypoint x="3895" y="665" /><di:waypoint x="3895" y="1403" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_40_di" bpmnElement="Flow_40"><di:waypoint x="3960" y="1445" /><di:waypoint x="4050" y="1445" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_41_di" bpmnElement="Flow_41"><di:waypoint x="4075" y="1420" /><di:waypoint x="4075" y="1357" /><bpmndi:BPMNLabel><dc:Bounds x="4081" y="1382" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_42_di" bpmnElement="Flow_42"><di:waypoint x="4010" y="1315" /><di:waypoint x="3925" y="1315" /><di:waypoint x="3925" y="1403" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_43_di" bpmnElement="Flow_43"><di:waypoint x="4100" y="1445" /><di:waypoint x="4255" y="1445" /><di:waypoint x="4255" y="1533" /><bpmndi:BPMNLabel><dc:Bounds x="4148" y="1427" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_44_di" bpmnElement="Flow_44"><di:waypoint x="4320" y="1575" /><di:waypoint x="4370" y="1575" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_45_di" bpmnElement="Flow_45"><di:waypoint x="4500" y="1575" /><di:waypoint x="4615" y="1575" /><di:waypoint x="4615" y="1487" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_46_di" bpmnElement="Flow_46"><di:waypoint x="4680" y="1445" /><di:waypoint x="4770" y="1445" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_47_di" bpmnElement="Flow_47"><di:waypoint x="4795" y="1420" /><di:waypoint x="4795" y="1357" /><bpmndi:BPMNLabel><dc:Bounds x="4801" y="1382" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_48_di" bpmnElement="Flow_48"><di:waypoint x="4730" y="1315" /><di:waypoint x="4405" y="1315" /><di:waypoint x="4405" y="1533" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_49_di" bpmnElement="Flow_49"><di:waypoint x="4820" y="1445" /><di:waypoint x="4975" y="1445" /><di:waypoint x="4975" y="820" /><bpmndi:BPMNLabel><dc:Bounds x="4868" y="1427" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_50_di" bpmnElement="Flow_50"><di:waypoint x="4975" y="770" /><di:waypoint x="4975" y="665" /><di:waypoint x="5090" y="665" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_51_di" bpmnElement="Flow_51"><di:waypoint x="5000" y="795" /><di:waypoint x="5090" y="795" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_52_di" bpmnElement="Flow_52"><di:waypoint x="4975" y="820" /><di:waypoint x="4975" y="925" /><di:waypoint x="5090" y="925" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_53_di" bpmnElement="Flow_53"><di:waypoint x="5220" y="665" /><di:waypoint x="5335" y="665" /><di:waypoint x="5335" y="770" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_54_di" bpmnElement="Flow_54"><di:waypoint x="5220" y="795" /><di:waypoint x="5310" y="795" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_55_di" bpmnElement="Flow_55"><di:waypoint x="5220" y="925" /><di:waypoint x="5335" y="925" /><di:waypoint x="5335" y="820" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_56_di" bpmnElement="Flow_56"><di:waypoint x="5360" y="795" /><di:waypoint x="5450" y="795" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNEdge id="Flow_57_di" bpmnElement="Flow_57"><di:waypoint x="5580" y="795" /><di:waypoint x="5677" y="795" /></bpmndi:BPMNEdge>
-      <bpmndi:BPMNShape id="A_Feedback_di" bpmnElement="A_Feedback"><dc:Bounds x="5490" y="907" width="170" height="50" /></bpmndi:BPMNShape>
-      <bpmndi:BPMNEdge id="Assoc_A_Feedback_di" bpmnElement="Assoc_A_Feedback"><di:waypoint x="5515" y="837" /><di:waypoint x="5530" y="907" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Pool_Product_di" bpmnElement="Pool_Product" isHorizontal="true"><dc:Bounds x="160" y="110" width="5690" height="1560" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Strategy_di" bpmnElement="Lane_Strategy" isHorizontal="true"><dc:Bounds x="190" y="110" width="5660" height="260" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Stakeholder_di" bpmnElement="Lane_Stakeholder" isHorizontal="true"><dc:Bounds x="190" y="370" width="5660" height="260" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_PM_di" bpmnElement="Lane_PM" isHorizontal="true"><dc:Bounds x="190" y="630" width="5660" height="390" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_CPO_di" bpmnElement="Lane_CPO" isHorizontal="true"><dc:Bounds x="190" y="1020" width="5660" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Dev_di" bpmnElement="Lane_Dev" isHorizontal="true"><dc:Bounds x="190" y="1150" width="5660" height="260" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_QA_di" bpmnElement="Lane_QA" isHorizontal="true"><dc:Bounds x="190" y="1410" width="5660" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane_Ops_di" bpmnElement="Lane_Ops" isHorizontal="true"><dc:Bounds x="190" y="1540" width="5660" height="130" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Quarter_di" bpmnElement="S_Quarter"><dc:Bounds x="277" y="157" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="240" y="197" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Strategy_di" bpmnElement="T_Strategy"><dc:Bounds x="410" y="133" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_OKR_di" bpmnElement="T_OKR"><dc:Bounds x="590" y="133" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_Insight_di" bpmnElement="S_Insight"><dc:Bounds x="1177" y="287" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1140" y="327" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_DevNeed_di" bpmnElement="S_DevNeed"><dc:Bounds x="277" y="417" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="240" y="457" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ProDev_di" bpmnElement="T_ProDev"><dc:Bounds x="410" y="393" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="S_TaskNeed_di" bpmnElement="S_TaskNeed"><dc:Bounds x="277" y="547" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="240" y="587" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ProTask_di" bpmnElement="T_ProTask"><dc:Bounds x="410" y="523" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Review_di" bpmnElement="T_Review"><dc:Bounds x="590" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Clarify_di" bpmnElement="T_Clarify"><dc:Bounds x="770" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Triage_di" bpmnElement="T_Triage"><dc:Bounds x="950" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_Decision_di" bpmnElement="G_Decision" isMarkerVisible="true"><dc:Bounds x="1170" y="670" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1213" y="718" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Split_di" bpmnElement="T_Split"><dc:Bounds x="950" y="783" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Reject_di" bpmnElement="T_Reject"><dc:Bounds x="1310" y="783" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_Rejected_di" bpmnElement="E_Rejected"><dc:Bounds x="1537" y="807" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1500" y="847" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Future_di" bpmnElement="T_Future"><dc:Bounds x="1130" y="913" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_Future_di" bpmnElement="E_Future"><dc:Bounds x="1357" y="937" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1320" y="977" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_TaskType_di" bpmnElement="G_TaskType" isMarkerVisible="true"><dc:Bounds x="630" y="930" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="600" y="898" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_TaskDo_di" bpmnElement="T_TaskDo"><dc:Bounds x="770" y="913" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_TaskDone_di" bpmnElement="E_TaskDone"><dc:Bounds x="997" y="937" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="960" y="977" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Backlog_di" bpmnElement="T_Backlog"><dc:Bounds x="1310" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Problem_di" bpmnElement="T_Problem"><dc:Bounds x="1490" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_Value_di" bpmnElement="G_Value" isMarkerVisible="true"><dc:Bounds x="1710" y="670" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="1680" y="638" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Discard_di" bpmnElement="T_Discard"><dc:Bounds x="1670" y="783" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_Discarded_di" bpmnElement="E_Discarded"><dc:Bounds x="1897" y="807" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="1860" y="847" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Concept_di" bpmnElement="T_Concept"><dc:Bounds x="1850" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_UX_di" bpmnElement="T_UX"><dc:Bounds x="2030" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_StakeApprove_di" bpmnElement="T_StakeApprove"><dc:Bounds x="2210" y="393" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_CPO_di" bpmnElement="T_CPO"><dc:Bounds x="2390" y="1043" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_CPO_di" bpmnElement="G_CPO" isMarkerVisible="true"><dc:Bounds x="2610" y="1060" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="2580" y="1028" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Ready_di" bpmnElement="T_Ready"><dc:Bounds x="2750" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Refine_di" bpmnElement="T_Refine"><dc:Bounds x="2930" y="1173" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Planning_di" bpmnElement="T_Planning"><dc:Bounds x="3110" y="1173" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Develop_di" bpmnElement="T_Develop"><dc:Bounds x="3290" y="1173" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_CodeReview_di" bpmnElement="T_CodeReview"><dc:Bounds x="3470" y="1173" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_PDReview_di" bpmnElement="T_PDReview"><dc:Bounds x="3650" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_QA_di" bpmnElement="T_QA"><dc:Bounds x="3830" y="1433" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_Bug_di" bpmnElement="G_Bug" isMarkerVisible="true"><dc:Bounds x="4050" y="1450" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="4020" y="1504" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Fix_di" bpmnElement="T_Fix"><dc:Bounds x="4010" y="1303" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ReadyRel_di" bpmnElement="T_ReadyRel"><dc:Bounds x="4190" y="1563" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Deploy_di" bpmnElement="T_Deploy"><dc:Bounds x="4370" y="1563" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ProdTest_di" bpmnElement="T_ProdTest"><dc:Bounds x="4550" y="1433" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_ProdIssue_di" bpmnElement="G_ProdIssue" isMarkerVisible="true"><dc:Bounds x="4770" y="1450" width="50" height="50" /><bpmndi:BPMNLabel><dc:Bounds x="4740" y="1504" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ProdFix_di" bpmnElement="T_ProdFix"><dc:Bounds x="4730" y="1303" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_Split_di" bpmnElement="G_Split"><dc:Bounds x="4950" y="800" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_ReleaseNote_di" bpmnElement="T_ReleaseNote"><dc:Bounds x="5090" y="653" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Demo_di" bpmnElement="T_Demo"><dc:Bounds x="5090" y="783" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Docs_di" bpmnElement="T_Docs"><dc:Bounds x="5090" y="913" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="G_Join_di" bpmnElement="G_Join"><dc:Bounds x="5310" y="800" width="50" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="T_Measure_di" bpmnElement="T_Measure"><dc:Bounds x="5450" y="783" width="130" height="84" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="E_Done_di" bpmnElement="E_Done"><dc:Bounds x="5677" y="807" width="36" height="36" /><bpmndi:BPMNLabel><dc:Bounds x="5640" y="847" width="110" height="27" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_01_di" bpmnElement="Flow_01"><di:waypoint x="313" y="175" /><di:waypoint x="410" y="175" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_02_di" bpmnElement="Flow_02"><di:waypoint x="540" y="175" /><di:waypoint x="590" y="175" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_03_di" bpmnElement="Flow_03"><di:waypoint x="720" y="175" /><di:waypoint x="1375" y="175" /><di:waypoint x="1375" y="653" /><bpmndi:BPMNLabel><dc:Bounds x="1018" y="157" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_04_di" bpmnElement="Flow_04"><di:waypoint x="1213" y="305" /><di:waypoint x="1405" y="305" /><di:waypoint x="1405" y="653" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_05_di" bpmnElement="Flow_05"><di:waypoint x="313" y="435" /><di:waypoint x="410" y="435" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_06_di" bpmnElement="Flow_06"><di:waypoint x="540" y="435" /><di:waypoint x="565" y="435" /><di:waypoint x="565" y="695" /><di:waypoint x="590" y="695" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_07_di" bpmnElement="Flow_07"><di:waypoint x="313" y="565" /><di:waypoint x="410" y="565" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_08_di" bpmnElement="Flow_08"><di:waypoint x="540" y="565" /><di:waypoint x="585" y="565" /><di:waypoint x="585" y="955" /><di:waypoint x="630" y="955" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_09_di" bpmnElement="Flow_09"><di:waypoint x="680" y="955" /><di:waypoint x="770" y="955" /><bpmndi:BPMNLabel><dc:Bounds x="695" y="937" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_10_di" bpmnElement="Flow_10"><di:waypoint x="900" y="955" /><di:waypoint x="997" y="955" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_11_di" bpmnElement="Flow_11"><di:waypoint x="655" y="980" /><di:waypoint x="655" y="1392" /><di:waypoint x="3175" y="1392" /><di:waypoint x="3175" y="1257" /><bpmndi:BPMNLabel><dc:Bounds x="661" y="1179" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_12_di" bpmnElement="Flow_12"><di:waypoint x="720" y="695" /><di:waypoint x="770" y="695" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_13_di" bpmnElement="Flow_13"><di:waypoint x="900" y="695" /><di:waypoint x="950" y="695" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_14_di" bpmnElement="Flow_14"><di:waypoint x="1080" y="695" /><di:waypoint x="1170" y="695" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_15_di" bpmnElement="Flow_15"><di:waypoint x="1220" y="695" /><di:waypoint x="1310" y="695" /><bpmndi:BPMNLabel><dc:Bounds x="1235" y="677" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_16_di" bpmnElement="Flow_16"><di:waypoint x="1195" y="670" /><di:waypoint x="1195" y="642" /><di:waypoint x="835" y="642" /><di:waypoint x="835" y="653" /><bpmndi:BPMNLabel><dc:Bounds x="1201" y="649" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_17_di" bpmnElement="Flow_17"><di:waypoint x="1195" y="720" /><di:waypoint x="1195" y="825" /><di:waypoint x="1080" y="825" /><bpmndi:BPMNLabel><dc:Bounds x="1108" y="807" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_18_di" bpmnElement="Flow_18"><di:waypoint x="1015" y="783" /><di:waypoint x="1015" y="737" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_19_di" bpmnElement="Flow_19"><di:waypoint x="1195" y="720" /><di:waypoint x="1195" y="825" /><di:waypoint x="1310" y="825" /><bpmndi:BPMNLabel><dc:Bounds x="1222" y="807" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_20_di" bpmnElement="Flow_20"><di:waypoint x="1440" y="825" /><di:waypoint x="1537" y="825" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_21_di" bpmnElement="Flow_21"><di:waypoint x="1195" y="720" /><di:waypoint x="1195" y="913" /><bpmndi:BPMNLabel><dc:Bounds x="1201" y="883" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_22_di" bpmnElement="Flow_22"><di:waypoint x="1260" y="955" /><di:waypoint x="1357" y="955" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_23_di" bpmnElement="Flow_23"><di:waypoint x="1440" y="695" /><di:waypoint x="1490" y="695" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_24_di" bpmnElement="Flow_24"><di:waypoint x="1620" y="695" /><di:waypoint x="1710" y="695" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_25_di" bpmnElement="Flow_25"><di:waypoint x="1760" y="695" /><di:waypoint x="1850" y="695" /><bpmndi:BPMNLabel><dc:Bounds x="1775" y="677" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_26_di" bpmnElement="Flow_26"><di:waypoint x="1735" y="720" /><di:waypoint x="1735" y="783" /><bpmndi:BPMNLabel><dc:Bounds x="1741" y="744" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_27_di" bpmnElement="Flow_27"><di:waypoint x="1800" y="825" /><di:waypoint x="1897" y="825" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_28_di" bpmnElement="Flow_28"><di:waypoint x="1980" y="695" /><di:waypoint x="2030" y="695" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_29_di" bpmnElement="Flow_29"><di:waypoint x="2160" y="695" /><di:waypoint x="2275" y="695" /><di:waypoint x="2275" y="477" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_30_di" bpmnElement="Flow_30"><di:waypoint x="2340" y="435" /><di:waypoint x="2455" y="435" /><di:waypoint x="2455" y="1043" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_31_di" bpmnElement="Flow_31"><di:waypoint x="2520" y="1085" /><di:waypoint x="2610" y="1085" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_32_di" bpmnElement="Flow_32"><di:waypoint x="2660" y="1085" /><di:waypoint x="2815" y="1085" /><di:waypoint x="2815" y="737" /><bpmndi:BPMNLabel><dc:Bounds x="2708" y="1067" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_33_di" bpmnElement="Flow_33"><di:waypoint x="2635" y="1110" /><di:waypoint x="2635" y="1140" /><di:waypoint x="1945" y="1140" /><di:waypoint x="1945" y="737" /><bpmndi:BPMNLabel><dc:Bounds x="2641" y="1118" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_34_di" bpmnElement="Flow_34"><di:waypoint x="2880" y="695" /><di:waypoint x="2995" y="695" /><di:waypoint x="2995" y="1173" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_35_di" bpmnElement="Flow_35"><di:waypoint x="3060" y="1215" /><di:waypoint x="3110" y="1215" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_36_di" bpmnElement="Flow_36"><di:waypoint x="3240" y="1215" /><di:waypoint x="3290" y="1215" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_37_di" bpmnElement="Flow_37"><di:waypoint x="3420" y="1215" /><di:waypoint x="3470" y="1215" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_38_di" bpmnElement="Flow_38"><di:waypoint x="3600" y="1215" /><di:waypoint x="3715" y="1215" /><di:waypoint x="3715" y="737" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_39_di" bpmnElement="Flow_39"><di:waypoint x="3780" y="695" /><di:waypoint x="3895" y="695" /><di:waypoint x="3895" y="1433" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_40_di" bpmnElement="Flow_40"><di:waypoint x="3960" y="1475" /><di:waypoint x="4050" y="1475" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_41_di" bpmnElement="Flow_41"><di:waypoint x="4075" y="1450" /><di:waypoint x="4075" y="1387" /><bpmndi:BPMNLabel><dc:Bounds x="4081" y="1412" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_42_di" bpmnElement="Flow_42"><di:waypoint x="4010" y="1345" /><di:waypoint x="3925" y="1345" /><di:waypoint x="3925" y="1433" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_43_di" bpmnElement="Flow_43"><di:waypoint x="4100" y="1475" /><di:waypoint x="4255" y="1475" /><di:waypoint x="4255" y="1563" /><bpmndi:BPMNLabel><dc:Bounds x="4148" y="1457" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_44_di" bpmnElement="Flow_44"><di:waypoint x="4320" y="1605" /><di:waypoint x="4370" y="1605" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_45_di" bpmnElement="Flow_45"><di:waypoint x="4500" y="1605" /><di:waypoint x="4615" y="1605" /><di:waypoint x="4615" y="1517" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_46_di" bpmnElement="Flow_46"><di:waypoint x="4680" y="1475" /><di:waypoint x="4770" y="1475" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_47_di" bpmnElement="Flow_47"><di:waypoint x="4795" y="1450" /><di:waypoint x="4795" y="1387" /><bpmndi:BPMNLabel><dc:Bounds x="4801" y="1412" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_48_di" bpmnElement="Flow_48"><di:waypoint x="4730" y="1345" /><di:waypoint x="4405" y="1345" /><di:waypoint x="4405" y="1563" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_49_di" bpmnElement="Flow_49"><di:waypoint x="4820" y="1475" /><di:waypoint x="4975" y="1475" /><di:waypoint x="4975" y="850" /><bpmndi:BPMNLabel><dc:Bounds x="4868" y="1457" width="60" height="14" /></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_50_di" bpmnElement="Flow_50"><di:waypoint x="4975" y="800" /><di:waypoint x="4975" y="695" /><di:waypoint x="5090" y="695" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_51_di" bpmnElement="Flow_51"><di:waypoint x="5000" y="825" /><di:waypoint x="5090" y="825" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_52_di" bpmnElement="Flow_52"><di:waypoint x="4975" y="850" /><di:waypoint x="4975" y="955" /><di:waypoint x="5090" y="955" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_53_di" bpmnElement="Flow_53"><di:waypoint x="5220" y="695" /><di:waypoint x="5335" y="695" /><di:waypoint x="5335" y="800" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_54_di" bpmnElement="Flow_54"><di:waypoint x="5220" y="825" /><di:waypoint x="5310" y="825" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_55_di" bpmnElement="Flow_55"><di:waypoint x="5220" y="955" /><di:waypoint x="5335" y="955" /><di:waypoint x="5335" y="850" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_56_di" bpmnElement="Flow_56"><di:waypoint x="5360" y="825" /><di:waypoint x="5450" y="825" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_57_di" bpmnElement="Flow_57"><di:waypoint x="5580" y="825" /><di:waypoint x="5677" y="825" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="A_Feedback_di" bpmnElement="A_Feedback"><dc:Bounds x="5490" y="937" width="170" height="50" /></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Assoc_A_Feedback_di" bpmnElement="Assoc_A_Feedback"><di:waypoint x="5515" y="867" /><di:waypoint x="5530" y="937" /></bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Grp_Discovery_di" bpmnElement="Grp_Discovery"><dc:Bounds x="205" y="60" width="2700" height="1620" /><bpmndi:BPMNLabel><dc:Bounds x="215" y="66" width="520" height="18" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Grp_Delivery_di" bpmnElement="Grp_Delivery"><dc:Bounds x="2905" y="60" width="2520" height="1620" /><bpmndi:BPMNLabel><dc:Bounds x="2915" y="66" width="520" height="18" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Grp_Learn_di" bpmnElement="Grp_Learn"><dc:Bounds x="5425" y="60" width="360" height="1620" /><bpmndi:BPMNLabel><dc:Bounds x="5435" y="66" width="340" height="18" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>
     </bpmndi:BPMNPlane>
   </bpmndi:BPMNDiagram>
 </bpmn:definitions>

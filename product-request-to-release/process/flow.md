@@ -5,6 +5,20 @@
 - [تصویر کامل BPMN](request-to-release.png) · [نسخه SVG](request-to-release.svg)
 - فایل `.bpmn` در [bpmn.io](https://demo.bpmn.io) یا Camunda Modeler باز می‌شود. لینک مستند هر گام در بخش Documentation همان گام ثبت شده است.
 
+## ساختار Dual Track
+
+تیم محصول و توسعه با ساختار **Dual Track** کار می‌کنند ([راهنمای ساختار و شیوه همکاری توسعه محصول](https://doc.greenweb.ir/spaces/pro/pages/361038544/)):
+
+| Track | مالک | از کجا تا کجا | خروجی |
+|---|---|---|---|
+| **Discovery** | تیم محصول | از ورود درخواست (Pro-Dev، Pro-Task، Discovery، بتل) تا **Ready for Development** | مسئله اعتبارسنجی‌شده، اولویت، PRD، طرح Figma و تأیید CPO |
+| **Delivery** | تیم توسعه | از **ورود به بورد تیم توسعه** (Refinement، Planning، اسپرینت، QA، استقرار) تا **Release Note** | قابلیت منتشرشده روی Production و اعلام‌شده در Release Notes |
+
+- **مرز دو Track:** کارت Ready for Development و ورود به جلسه Refinement. هر گام قبل از ورود به بورد توسعه Discovery است.
+- **Pro-Task:** تصمیم مسیر در Discovery گرفته می‌شود. کاری که توسعه لازم دارد از Sprint Planning وارد Delivery می‌شود.
+- **بعد از Release Note:** سنجش اثر با معیار BRD/PRD و KR دوباره کار محصول است و نتیجه‌اش ورودی Discovery بعدی می‌شود.
+- دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند.
+
 ## قواعد این نسخه
 
 - **SLA:** هر جا منابع چند عدد گفته‌اند، کمترین مقدار آمده است: در انتظار بررسی ۲ روز، شفاف‌سازی ۱۰ روز، پاسخ اولیه Triage ۷ روز کاری، آماده‌سازی PRD حداقل ۴ روز، تأیید PRD ۲ روز.
@@ -15,68 +29,76 @@
 
 ```mermaid
 flowchart TD
-  subgraph P1["۱. ورودی‌ها"]
-    S_Quarter(["شروع فصل"])
-    T_Strategy["استراتژی محصول و مأموریت بتل"]
-    T_OKR["تعیین OKR فصل"]
-    S_Insight(["بینش Discovery، مشتری، MPS و رقبا"])
-    S_DevNeed(["نیاز توسعه"])
-    T_ProDev["ثبت Product Request در Pro-Dev + پیوست BRD"]
-    S_TaskNeed(["کار کوچک / پشتیبانی"])
-    T_ProTask["ثبت تسک در Pro-Task"]
+  subgraph DISC["DISCOVERY TRACK — مسئولیت محصول"]
+    subgraph P1["۱. ورودی‌ها"]
+      S_Quarter(["شروع فصل"])
+      T_Strategy["استراتژی محصول و مأموریت بتل"]
+      T_OKR["تعیین OKR فصل"]
+      S_Insight(["بینش Discovery، مشتری، MPS و رقبا"])
+      S_DevNeed(["نیاز توسعه"])
+      T_ProDev["ثبت Product Request در Pro-Dev + پیوست BRD"]
+      S_TaskNeed(["کار کوچک / پشتیبانی"])
+      T_ProTask["ثبت تسک در Pro-Task"]
+    end
+    subgraph P2["۲. بررسی و Triage در Pro-Dev"]
+      T_Review["در انتظار بررسی: کنترل محصول، Assignee و Component — SLA ۲ روز"]
+      T_Clarify["شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز"]
+      T_Triage["Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری"]
+      G_Decision{"تصمیم Triage"}
+      T_Split["تقسیم درخواست"]
+      T_Reject["لغو و ثبت دلیل در کامنت"]
+      E_Rejected(["رد شد"])
+      T_Future["انتقال به «توسعه در آینده»"]
+      E_Future(["در صف آینده"])
+    end
+    subgraph P3["۳. تصمیم مسیر Pro-Task"]
+      G_TaskType{"نیاز به توسعه در اسپرینت؟"}
+      T_TaskDo["انجام در Pro-Task تا Done"]
+      E_TaskDone(["تسک انجام شد"])
+    end
+    subgraph P4["۴. رودمپ تا Ready for Development"]
+      T_Backlog["Product Backlog رودمپ: ثبت اپیک و اولویت"]
+      T_Problem["Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD"]
+      G_Value{"ارزش توسعه دارد؟"}
+      T_Discard["Needs More Data / Discarded"]
+      E_Discarded(["بایگانی"])
+      T_Concept["Concept & Ideation: راهکار و وایرفریم"]
+      T_UX["UX & Specification: Figma و تکمیل PRD — حداقل ۴ روز"]
+      T_StakeApprove["تأیید PRD توسط ذی‌نفع — SLA ۲ روز"]
+      T_CPO["CPO Review & Approval"]
+      G_CPO{"تأیید CPO؟"}
+      T_Ready["Ready for Development: INVEST، وابستگی، متریک"]
+    end
   end
-  subgraph P2["۲. بررسی و Triage در Pro-Dev"]
-    T_Review["در انتظار بررسی: کنترل محصول، Assignee و Component — SLA ۲ روز"]
-    T_Clarify["شفاف‌سازی با ثبت‌کننده — SLA ۱۰ روز"]
-    T_Triage["Triage و اولویت‌بندی با RICE، Kano، بتل و OKR — SLA ۷ روز کاری"]
-    G_Decision{"تصمیم Triage"}
-    T_Split["تقسیم درخواست"]
-    T_Reject["لغو و ثبت دلیل در کامنت"]
-    E_Rejected(["رد شد"])
-    T_Future["انتقال به «توسعه در آینده»"]
-    E_Future(["در صف آینده"])
+  subgraph DELV["DELIVERY TRACK — مسئولیت تیم توسعه"]
+    subgraph P5["۵. بورد توسعه: Refinement تا Production"]
+      T_Refine["Refinement: شکستن اپیک به Story، معیار پذیرش، برآورد"]
+      T_Planning["Sprint Planning: ورود به Sprint Backlog و تعیین مالک"]
+      T_Develop["Dev in Progress"]
+      T_CodeReview["Code Review"]
+      T_PDReview["Product / Design Review"]
+      T_QA["Ready for QA / QA in Progress — TestFLO"]
+      G_Bug{"باگ دارد؟"}
+      T_Fix["Waiting For Fix: رفع باگ"]
+      T_ReadyRel["Ready To Release On Production"]
+      T_Deploy["استقرار روی Production با GitLab CI و ArgoCD"]
+      T_ProdTest["Production Test in Progress"]
+      G_ProdIssue{"مشکل در Production؟"}
+      T_ProdFix["We Have Issue on Production: رفع"]
+    end
+    subgraph P6["۶. Release Note، دمو و مستندسازی"]
+      G_Split{"موازی"}
+      T_ReleaseNote["انتشار Release Note در Confluence"]
+      T_Demo["دمو برای ذی‌نفعان در Sprint Review"]
+      T_Docs["مستندسازی، اطلاع‌رسانی و آموزش"]
+      G_Join{"موازی"}
+    end
   end
-  subgraph P3["۳. مسیر Pro-Task"]
-    G_TaskType{"نیاز به توسعه در اسپرینت؟"}
-    T_TaskDo["انجام در Pro-Task تا Done"]
-    E_TaskDone(["تسک انجام شد"])
-  end
-  subgraph P4["۴. رودمپ تا آمادگی توسعه"]
-    T_Backlog["Product Backlog رودمپ: ثبت اپیک و اولویت"]
-    T_Problem["Problem Discovery: اعتبارسنجی، KPI، بخش مسئله PRD"]
-    G_Value{"ارزش توسعه دارد؟"}
-    T_Discard["Needs More Data / Discarded"]
-    E_Discarded(["بایگانی"])
-    T_Concept["Concept & Ideation: راهکار و وایرفریم"]
-    T_UX["UX & Specification: Figma و تکمیل PRD — حداقل ۴ روز"]
-    T_StakeApprove["تأیید PRD توسط ذی‌نفع — SLA ۲ روز"]
-    T_CPO["CPO Review & Approval"]
-    G_CPO{"تأیید CPO؟"}
-    T_Ready["Ready for Development: INVEST، وابستگی، متریک"]
-  end
-  subgraph P5["۵. اسپرینت، تست و ریلیز"]
-    T_Refine["Refinement: شکستن اپیک به Story، معیار پذیرش، برآورد"]
-    T_Planning["Sprint Planning: ورود به Sprint Backlog و تعیین مالک"]
-    T_Develop["Dev in Progress"]
-    T_CodeReview["Code Review"]
-    T_PDReview["Product / Design Review"]
-    T_QA["Ready for QA / QA in Progress — TestFLO"]
-    G_Bug{"باگ دارد؟"}
-    T_Fix["Waiting For Fix: رفع باگ"]
-    T_ReadyRel["Ready To Release On Production"]
-    T_Deploy["استقرار روی Production با GitLab CI و ArgoCD"]
-    T_ProdTest["Production Test in Progress"]
-    G_ProdIssue{"مشکل در Production؟"}
-    T_ProdFix["We Have Issue on Production: رفع"]
-  end
-  subgraph P6["۶. پس از ریلیز و OKR"]
-    G_Split{"موازی"}
-    T_ReleaseNote["انتشار Release Note در Confluence"]
-    T_Demo["دمو برای ذی‌نفعان در Sprint Review"]
-    T_Docs["مستندسازی، اطلاع‌رسانی و آموزش"]
-    G_Join{"موازی"}
-    T_Measure["سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست"]
-    E_Done(["Done"])
+  subgraph LEARN["DISCOVERY — سنجش اثر و یادگیری"]
+    subgraph P7["۷. سنجش اثر و OKR"]
+      T_Measure["سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست"]
+      E_Done(["Done"])
+    end
   end
   S_Quarter --> T_Strategy
   T_Strategy --> T_OKR
@@ -176,11 +198,14 @@ flowchart TD
   class S_Quarter,S_Insight,S_DevNeed,S_TaskNeed,E_Rejected,E_Future,E_TaskDone,E_Discarded,E_Done ev;
   class G_Decision,G_TaskType,G_Value,G_CPO,G_Bug,G_ProdIssue,G_Split,G_Join gw;
   class T_ReleaseNote,T_Demo,T_Docs,T_Measure rel;
+  style DISC fill:#eef4fb,stroke:#1e5aa8,stroke-width:2px;
+  style LEARN fill:#eef4fb,stroke:#1e5aa8,stroke-width:2px;
+  style DELV fill:#fbeef0,stroke:#b23a48,stroke-width:2px;
 ```
 
 ## گام‌ها و لینک مستندات
 
-### ۱. ورودی‌ها
+### ۱. ورودی‌ها — Discovery (محصول)
 
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
@@ -190,7 +215,7 @@ flowchart TD
 | ثبت Product Request در Pro-Dev + پیوست BRD | ذی‌نفع / درخواست‌دهنده | — | [بورد Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160) · [تحلیل فرایند BRD](https://doc.greenweb.ir/spaces/pro/pages/278661365/) |
 | ثبت تسک در Pro-Task | ذی‌نفع / درخواست‌دهنده | — | [بورد Pro-Task](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161) |
 
-### ۲. بررسی و Triage در Pro-Dev
+### ۲. بررسی و Triage در Pro-Dev — Discovery (محصول)
 
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
@@ -202,14 +227,14 @@ flowchart TD
 | لغو و ثبت دلیل در کامنت | مدیر محصول | — | [راهنمای Pro-Dev](https://doc.greenweb.ir/spaces/pro/pages/289046900/) |
 | انتقال به «توسعه در آینده» | مدیر محصول | — | [راهنمای Pro-Dev](https://doc.greenweb.ir/spaces/pro/pages/289046900/) |
 
-### ۳. مسیر Pro-Task
+### ۳. تصمیم مسیر Pro-Task — Discovery (محصول)
 
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
 | نیاز به توسعه در اسپرینت؟ | مدیر محصول | — | — |
 | انجام در Pro-Task تا Done | مدیر محصول | — | [بورد Pro-Task](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=161) |
 
-### ۴. رودمپ تا آمادگی توسعه
+### ۴. رودمپ تا Ready for Development — Discovery (محصول)
 
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
@@ -218,17 +243,17 @@ flowchart TD
 | ارزش توسعه دارد؟ | مدیر محصول | — | — |
 | Needs More Data / Discarded | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/spaces/pro/pages/361040864/) |
 | Concept & Ideation: راهکار و وایرفریم | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/spaces/pro/pages/361040864/) |
-| UX & Specification: Figma و تکمیل PRD — حداقل ۴ روز | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/spaces/pro/pages/361040864/) · [ساختار همکاری](https://doc.greenweb.ir/spaces/pro/pages/361038544/) |
+| UX & Specification: Figma و تکمیل PRD — حداقل ۴ روز | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/spaces/pro/pages/361040864/) · [ساختار همکاری و Dual Track](https://doc.greenweb.ir/spaces/pro/pages/361038544/) |
 | تأیید PRD توسط ذی‌نفع — SLA ۲ روز | ذی‌نفع / درخواست‌دهنده | حداکثر ۲ روز | [راهنمای Pro-Dev](https://doc.greenweb.ir/spaces/pro/pages/289046900/) |
 | CPO Review & Approval | CPO | — | [راهنمای رودمپ](https://doc.greenweb.ir/spaces/pro/pages/361040864/) |
 | تأیید CPO؟ | CPO | — | — |
 | Ready for Development: INVEST، وابستگی، متریک | مدیر محصول | — | [راهنمای رودمپ](https://doc.greenweb.ir/spaces/pro/pages/361040864/) |
 
-### ۵. اسپرینت، تست و ریلیز
+### ۵. بورد توسعه: Refinement تا Production — Delivery (تیم توسعه)
 
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
-| Refinement: شکستن اپیک به Story، معیار پذیرش، برآورد | تیم توسعه (Dev، Design، Tech Lead) | — | [بورد اسکرام Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355) · [ساختار همکاری](https://doc.greenweb.ir/spaces/pro/pages/361038544/) |
+| Refinement: شکستن اپیک به Story، معیار پذیرش، برآورد | تیم توسعه (Dev، Design، Tech Lead) | — | [بورد اسکرام Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355) · [ساختار همکاری و Dual Track](https://doc.greenweb.ir/spaces/pro/pages/361038544/) |
 | Sprint Planning: ورود به Sprint Backlog و تعیین مالک | تیم توسعه (Dev، Design، Tech Lead) | — | [بورد اسکرام Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355) |
 | Dev in Progress | تیم توسعه (Dev، Design، Tech Lead) | — | [بورد اسکرام Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355) |
 | Code Review | تیم توسعه (Dev، Design، Tech Lead) | — | [بورد اسکرام Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355) · [Processes & Guidelines](https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines) |
@@ -242,11 +267,16 @@ flowchart TD
 | مشکل در Production؟ | QA | — | — |
 | We Have Issue on Production: رفع | تیم توسعه (Dev، Design، Tech Lead) | — | [بورد اسکرام Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355) |
 
-### ۶. پس از ریلیز و OKR
+### ۶. Release Note، دمو و مستندسازی — Delivery (تیم توسعه)
 
 | گام | نقش | SLA | مستند |
 |---|---|---|---|
 | انتشار Release Note در Confluence | مدیر محصول | — | [Release Notes](https://doc.greenweb.ir/spaces/pro/pages/201920591/Release+Notes) |
 | دمو برای ذی‌نفعان در Sprint Review | مدیر محصول | — | [بورد اسکرام Cloud](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=355) |
 | مستندسازی، اطلاع‌رسانی و آموزش | مدیر محصول | — | [Processes & Guidelines](https://doc.greenweb.ir/spaces/pro/pages/331417838/Processes+Guidelines) · [راهنمای Pro-Dev](https://doc.greenweb.ir/spaces/pro/pages/289046900/) |
+
+### ۷. سنجش اثر و OKR — Discovery (محصول)
+
+| گام | نقش | SLA | مستند |
+|---|---|---|---|
 | سنجش اثر با معیار BRD/PRD و KR؛ بستن درخواست | مدیر محصول | — | [بورد OKR](https://jira.greenweb.ir/plugins/servlet/oboard/main/workspaces/4/objectives/alignment/table?intervalIds=%5B105%5D&groupIds=%5B22%5D) · [بورد Pro-Dev](https://jira.greenweb.ir/secure/RapidBoard.jspa?rapidView=160) |

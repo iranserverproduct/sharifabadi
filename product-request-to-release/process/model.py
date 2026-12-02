@@ -32,7 +32,7 @@ LINK_TITLES = {
     "strategy_sheet": "شیت استراتژی سرور",
     "roadmap": "رودمپ Cloud",
     "roadmap_guide": "راهنمای رودمپ",
-    "collab": "ساختار همکاری",
+    "collab": "ساختار همکاری و Dual Track",
     "scrum": "بورد اسکرام Cloud",
     "processes": "Processes & Guidelines",
     "okr": "بورد OKR",
@@ -195,13 +195,29 @@ F = [
     ("T_Measure", "E_Done", "", "h"),
 ]
 
+# ---------------------------------------------------------------- dual track
+# (id, name, first_col, last_col, track)
+TRACKS = [
+    ("Grp_Discovery", "DISCOVERY — محصول", 0, 14, "discovery"),
+    ("Grp_Delivery", "DELIVERY — تیم توسعه", 15, 28, "delivery"),
+    ("Grp_Learn", "DISCOVERY — سنجش اثر", 29, 30, "discovery"),
+]
+TRACK_FA = {"discovery": "Discovery (محصول)", "delivery": "Delivery (تیم توسعه)"}
+
+
+def track_of(n):
+    for _, _, c0, c1, t in TRACKS:
+        if c0 <= n[5] <= c1:
+            return t
+
+
 ANNOTATIONS = [
     ("A_Feedback", "بازخورد دمو، داده استفاده و تیکت‌ها ← ورودی Product Backlog بعدی", "T_Measure"),
 ]
 
 # ---------------------------------------------------------------- layout
 COL_W, ROW_H = 180, 130
-X0, Y0 = 160, 80
+X0, Y0 = 160, 110
 LANE_LABEL = 30
 TASK_W, TASK_H = 130, 84
 EV, GW = 36, 50
@@ -282,7 +298,7 @@ def route(a, b, mode, lane_geo, src_lane):
 
 def docs_text(n):
     links, sla = n[6], n[7]
-    parts = []
+    parts = [f"Track: {TRACK_FA[track_of(n)]} — {L['collab']}"] if n[1] not in ("start", "end", "and") else []
     if sla:
         parts.append(f"SLA: {SLA[sla]}")
     for k in links:
@@ -315,8 +331,14 @@ def build():
                'xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" '
                'xmlns:di="http://www.omg.org/spec/DD/20100524/DI" '
                'id="Defs_RequestToRelease" targetNamespace="https://iranserver.com/bpmn/product">')
+    out.append('  <bpmn:category id="Cat_Track">')
+    for gid, gname, *_ in TRACKS:
+        out.append(f'    <bpmn:categoryValue id="CV_{gid}" value="{escape(gname)}" />')
+    out.append('  </bpmn:category>')
     out.append('  <bpmn:collaboration id="Collab_1">')
     out.append('    <bpmn:participant id="Pool_Product" name="ایران‌سرور — مسیر درخواست محصول تا ریلیز" processRef="Process_RequestToRelease" />')
+    for gid, *_ in TRACKS:
+        out.append(f'    <bpmn:group id="{gid}" categoryValueRef="CV_{gid}" />')
     out.append('  </bpmn:collaboration>')
     out.append('  <bpmn:process id="Process_RequestToRelease" name="Product Request to Release" isExecutable="false">')
     out.append('    <bpmn:documentation>' + escape(
@@ -404,6 +426,11 @@ def build():
         di.append(f'      <bpmndi:BPMNEdge id="Assoc_{aid}_di" bpmnElement="Assoc_{aid}">'
                   f'<di:waypoint x="{b["cx"]:.0f}" y="{b["y"] + (b["h"] if ay > b["y"] else 0):.0f}" />'
                   f'<di:waypoint x="{ax + 40:.0f}" y="{ay + (0 if ay > b["y"] else 50):.0f}" /></bpmndi:BPMNEdge>')
+    for gid, gname, c0, c1, _ in TRACKS:
+        gx0 = X0 + LANE_LABEL + 40 + c0 * COL_W - 25
+        gx1 = X0 + LANE_LABEL + 40 + c1 * COL_W + TASK_W + 25
+        di.append(f'      <bpmndi:BPMNShape id="{gid}_di" bpmnElement="{gid}"><dc:Bounds x="{gx0}" y="{Y0 - 50}" width="{gx1 - gx0}" height="{y_end - Y0 + 60}" />'
+                  f'<bpmndi:BPMNLabel><dc:Bounds x="{gx0 + 10}" y="{Y0 - 44}" width="{min(gx1 - gx0 - 20, 520)}" height="18" /></bpmndi:BPMNLabel></bpmndi:BPMNShape>')
     di.append('    </bpmndi:BPMNPlane>')
     di.append('  </bpmndi:BPMNDiagram>')
 

@@ -1,6 +1,6 @@
 """flow.md را از model.py می‌سازد: فلوچارت Mermaid + جدول گام‌ها با لینک مستند."""
 import pathlib
-from model import N, F, L, LINK_TITLES, SLA, LANES
+from model import N, F, L, LINK_TITLES, SLA, LANES, TRACK_FA
 
 lane_name = {lid: name for lid, name, _ in LANES}
 SHAPE = {
@@ -9,13 +9,15 @@ SHAPE = {
     "xor": ('{"', '"}'), "and": ('{"', '"}'),
 }
 
+# (title, node ids, track)
 PHASES = [
-    ("۱. ورودی‌ها", ["S_Quarter", "T_Strategy", "T_OKR", "S_Insight", "S_DevNeed", "T_ProDev", "S_TaskNeed", "T_ProTask"]),
-    ("۲. بررسی و Triage در Pro-Dev", ["T_Review", "T_Clarify", "T_Triage", "G_Decision", "T_Split", "T_Reject", "E_Rejected", "T_Future", "E_Future"]),
-    ("۳. مسیر Pro-Task", ["G_TaskType", "T_TaskDo", "E_TaskDone"]),
-    ("۴. رودمپ تا آمادگی توسعه", ["T_Backlog", "T_Problem", "G_Value", "T_Discard", "E_Discarded", "T_Concept", "T_UX", "T_StakeApprove", "T_CPO", "G_CPO", "T_Ready"]),
-    ("۵. اسپرینت، تست و ریلیز", ["T_Refine", "T_Planning", "T_Develop", "T_CodeReview", "T_PDReview", "T_QA", "G_Bug", "T_Fix", "T_ReadyRel", "T_Deploy", "T_ProdTest", "G_ProdIssue", "T_ProdFix"]),
-    ("۶. پس از ریلیز و OKR", ["G_Split", "T_ReleaseNote", "T_Demo", "T_Docs", "G_Join", "T_Measure", "E_Done"]),
+    ("۱. ورودی‌ها", ["S_Quarter", "T_Strategy", "T_OKR", "S_Insight", "S_DevNeed", "T_ProDev", "S_TaskNeed", "T_ProTask"], "discovery"),
+    ("۲. بررسی و Triage در Pro-Dev", ["T_Review", "T_Clarify", "T_Triage", "G_Decision", "T_Split", "T_Reject", "E_Rejected", "T_Future", "E_Future"], "discovery"),
+    ("۳. تصمیم مسیر Pro-Task", ["G_TaskType", "T_TaskDo", "E_TaskDone"], "discovery"),
+    ("۴. رودمپ تا Ready for Development", ["T_Backlog", "T_Problem", "G_Value", "T_Discard", "E_Discarded", "T_Concept", "T_UX", "T_StakeApprove", "T_CPO", "G_CPO", "T_Ready"], "discovery"),
+    ("۵. بورد توسعه: Refinement تا Production", ["T_Refine", "T_Planning", "T_Develop", "T_CodeReview", "T_PDReview", "T_QA", "G_Bug", "T_Fix", "T_ReadyRel", "T_Deploy", "T_ProdTest", "G_ProdIssue", "T_ProdFix"], "delivery"),
+    ("۶. Release Note، دمو و مستندسازی", ["G_Split", "T_ReleaseNote", "T_Demo", "T_Docs", "G_Join"], "delivery"),
+    ("۷. سنجش اثر و OKR", ["T_Measure", "E_Done"], "discovery"),
 ]
 
 
@@ -27,13 +29,19 @@ def label(n):
 def mermaid():
     by_id = {n[0]: n for n in N}
     lines = ["```mermaid", "flowchart TD"]
-    for title, ids in PHASES:
-        sid = "P" + str(PHASES.index((title, ids)) + 1)
-        lines.append(f'  subgraph {sid}["{title}"]')
-        for i in ids:
-            n = by_id[i]
-            a, b = SHAPE[n[1]]
-            lines.append(f"    {i}{a}{label(n)}{b}")
+    groups = [("DISC", "DISCOVERY TRACK — مسئولیت محصول", [0, 1, 2, 3]),
+              ("DELV", "DELIVERY TRACK — مسئولیت تیم توسعه", [4, 5]),
+              ("LEARN", "DISCOVERY — سنجش اثر و یادگیری", [6])]
+    for gid, gtitle, idxs in groups:
+        lines.append(f'  subgraph {gid}["{gtitle}"]')
+        for k in idxs:
+            title, ids, _ = PHASES[k]
+            lines.append(f'    subgraph P{k + 1}["{title}"]')
+            for i in ids:
+                n = by_id[i]
+                a, b = SHAPE[n[1]]
+                lines.append(f"      {i}{a}{label(n)}{b}")
+            lines.append("    end")
         lines.append("  end")
     for s, t, lab, _ in F:
         lines.append(f"  {s} -->|{lab}| {t}" if lab else f"  {s} --> {t}")
@@ -47,6 +55,9 @@ def mermaid():
         "  class " + ",".join(n[0] for n in N if n[1] in ("start", "end")) + " ev;",
         "  class " + ",".join(n[0] for n in N if n[1] in ("xor", "and")) + " gw;",
         "  class T_ReleaseNote,T_Demo,T_Docs,T_Measure rel;",
+        "  style DISC fill:#eef4fb,stroke:#1e5aa8,stroke-width:2px;",
+        "  style LEARN fill:#eef4fb,stroke:#1e5aa8,stroke-width:2px;",
+        "  style DELV fill:#fbeef0,stroke:#b23a48,stroke-width:2px;",
         "```",
     ]
     return "\n".join(lines)
@@ -55,8 +66,8 @@ def mermaid():
 def table():
     by_id = {n[0]: n for n in N}
     out = []
-    for title, ids in PHASES:
-        out.append(f"\n### {title}\n")
+    for title, ids, track in PHASES:
+        out.append(f"\n### {title} — {TRACK_FA[track]}\n")
         out.append("| گام | نقش | SLA | مستند |")
         out.append("|---|---|---|---|")
         for i in ids:
@@ -76,6 +87,20 @@ def build():
 
 - [تصویر کامل BPMN](request-to-release.png) · [نسخه SVG](request-to-release.svg)
 - فایل `.bpmn` در [bpmn.io](https://demo.bpmn.io) یا Camunda Modeler باز می‌شود. لینک مستند هر گام در بخش Documentation همان گام ثبت شده است.
+
+## ساختار Dual Track
+
+تیم محصول و توسعه با ساختار **Dual Track** کار می‌کنند ([راهنمای ساختار و شیوه همکاری توسعه محصول]({L['collab']})):
+
+| Track | مالک | از کجا تا کجا | خروجی |
+|---|---|---|---|
+| **Discovery** | تیم محصول | از ورود درخواست (Pro-Dev، Pro-Task، Discovery، بتل) تا **Ready for Development** | مسئله اعتبارسنجی‌شده، اولویت، PRD، طرح Figma و تأیید CPO |
+| **Delivery** | تیم توسعه | از **ورود به بورد تیم توسعه** (Refinement، Planning، اسپرینت، QA، استقرار) تا **Release Note** | قابلیت منتشرشده روی Production و اعلام‌شده در Release Notes |
+
+- **مرز دو Track:** کارت Ready for Development و ورود به جلسه Refinement. هر گام قبل از ورود به بورد توسعه Discovery است.
+- **Pro-Task:** تصمیم مسیر در Discovery گرفته می‌شود. کاری که توسعه لازم دارد از Sprint Planning وارد Delivery می‌شود.
+- **بعد از Release Note:** سنجش اثر با معیار BRD/PRD و KR دوباره کار محصول است و نتیجه‌اش ورودی Discovery بعدی می‌شود.
+- دو Track موازی جلو می‌روند: وقتی تیم توسعه اپیک‌های این فصل را Deliver می‌کند، محصول اپیک‌های فصل بعد را Discover می‌کند.
 
 ## قواعد این نسخه
 
